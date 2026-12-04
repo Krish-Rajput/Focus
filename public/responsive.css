@@ -1,0 +1,200 @@
+/* ==========================================================================
+   Flocus Responsive Stylesheet (for Krish-Rajput/focus -> public/responsive.css)
+   Works across:
+   - Small phones (320px–375px)
+   - Standard phones (390px–430px)
+   - Tablets (768px–1024px)
+   - Desktops & Ultra-wide (1280px–2560px+)
+   - Short landscape viewports (max-height: 560px)
+   ========================================================================== */
+
+/* 1. Dynamic viewport height so mobile browser address bars never clip the footer */
+html,
+body {
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app-shell {
+  padding: clamp(0.65rem, 2vw, 1.5rem) !important;
+  gap: 0.5rem;
+}
+
+/* 2. Top bar & Quote widget scaling */
+header.ui-chrome {
+  gap: 0.5rem !important;
+}
+
+header.ui-chrome .glass-pill,
+#btn-open-admin {
+  padding: clamp(0.3rem, 1vw, 0.45rem) clamp(0.6rem, 1.8vw, 0.9rem);
+  font-size: clamp(0.68rem, 1.6vw, 0.78rem);
+}
+
+/* 3. Fluid Clock & Focus Timer typography (overrides fixed Tailwind text-* sizes) */
+#home-clock,
+#focus-timer-text {
+  font-size: clamp(3.1rem, 12vw, 8rem) !important;
+  line-height: 1.02 !important;
+  max-width: 94vw;
+  word-break: keep-all;
+}
+
+#home-greeting {
+  font-size: clamp(1rem, 3vw, 1.5rem) !important;
+}
+
+/* 4. Editable Focus Prompt & Progress Bar */
+#focus-prompt-input {
+  width: min(90vw, 24rem) !important;
+  font-size: clamp(0.95rem, 2.5vw, 1.25rem) !important;
+}
+
+#focus-timer-bar-wrap {
+  width: min(88vw, 26rem) !important;
+}
+
+/* 5. Flip Clock responsiveness */
+.flip-group {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.2rem, 1vw, 0.45rem) !important;
+  max-width: 94vw;
+}
+
+.flip-card {
+  border-radius: clamp(10px, 2vw, 18px) !important;
+  padding: 0.16em 0.3em !important;
+  min-width: 1.4em !important;
+}
+
+/* 6. True 5x7 LED Dot Matrix responsiveness (fits down to 320px width) */
+.dot-matrix-screen {
+  gap: clamp(5px, 1.8vw, 15px) !important;
+  padding: clamp(10px, 2.8vw, 22px) clamp(12px, 3.5vw, 30px) !important;
+  border-radius: clamp(14px, 3vw, 26px) !important;
+  max-width: 94vw;
+}
+
+.dot-digit,
+.dot-colon {
+  gap: clamp(2px, 0.7vw, 5.5px) !important;
+}
+
+.led-dot {
+  width: clamp(4.2px, 1.45vw, 10.5px) !important;
+  height: clamp(4.2px, 1.45vw, 10.5px) !important;
+}
+
+/* 7. Gauge & Pie SVG scaling */
+#focus-timer-svg-wrap > div {
+  width: clamp(9.5rem, 34vw, 13rem) !important;
+  height: clamp(9.5rem, 34vw, 13rem) !important;
+}
+
+#focus-timer-svg-wrap .absolute {
+  font-size: clamp(1.5rem, 5vw, 2.25rem) !important;
+}
+
+/* 8. Timer segment pills & action buttons */
+#timer-segments {
+  gap: 0.4rem !important;
+}
+
+#timer-segments button {
+  padding: 0.35rem 0.75rem !important;
+  font-size: clamp(0.68rem, 1.8vw, 0.78rem) !important;
+}
+
+#btn-timer-play {
+  padding: clamp(0.55rem, 1.8vw, 0.75rem) clamp(1.25rem, 4vw, 1.75rem) !important;
+}
+
+/* 9. Bottom toolbar wrapping & tap targets on small screens */
+footer.ui-chrome {
+  gap: 0.5rem !important;
+}
+
+footer.ui-chrome button {
+  min-height: 36px;
+}
+
+@media (max-width: 480px) {
+  footer.ui-chrome {
+    justify-content: center !important;
+  }
+
+  #btn-open-tasks,
+  #btn-open-sounds,
+  #btn-open-notepad {
+    padding: 0.4rem 0.65rem !important;
+    font-size: 0.75rem !important;
+  }
+
+  .mode-btn {
+    padding: 0.3rem 0.55rem !important;
+    font-size: 0.72rem !important;
+  }
+}
+
+/* 10. Floating PiP Mini Timer bounded to viewport */
+#pip-floating {
+  max-width: calc(100vw - 16px);
+  width: min(15rem, calc(100vw - 24px));
+}
+
+/* 11. Drawers & Modals (full-width bottom sheet feel on mobile, centered on desktop) */
+#modal-tasks > div,
+#modal-sounds > div,
+#modal-notepad > div,
+#modal-settings > div,
+#modal-admin > div {
+  max-height: 90dvh !important;
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  #modal-tasks,
+  #modal-sounds,
+  #modal-notepad,
+  #modal-settings,
+  #modal-admin {
+    padding: 0.5rem !important;
+  }
+
+  #modal-settings aside {
+    padding: 0.5rem !important;
+    gap: 0.35rem !important;
+  }
+
+  #modal-settings .p-6,
+  #modal-admin .p-6 {
+    padding: 1rem !important;
+  }
+}
+
+/* 12. Short landscape screens (mobile landscape / small laptops) */
+@media (max-height: 560px) {
+  #home-clock,
+  #focus-timer-text {
+    font-size: clamp(2.25rem, 10vh, 4.75rem) !important;
+  }
+
+  #home-greeting {
+    margin-bottom: 0.25rem !important;
+  }
+
+  #home-priority-chip {
+    margin-top: 0.5rem !important;
+  }
+
+  #focus-prompt-input {
+    margin-bottom: 0.25rem !important;
+  }
+
+  #timer-segments,
+  #pomodoro-dots {
+    margin-bottom: 0.35rem !important;
+  }
+}
