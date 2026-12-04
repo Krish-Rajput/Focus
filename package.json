@@ -1,0 +1,17 @@
+{
+  "name": "flocus-clone",
+  "version": "1.2.0",
+  "description": "Deployable Flocus productivity dashboard clone with MongoDB persistence, Admin Plus Manager, YT Music playlists, custom sound/theme tray & Vercel support",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "echo 'Ready for Vercel deployment'"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "mongodb": "^6.12.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
