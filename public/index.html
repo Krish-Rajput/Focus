@@ -1891,6 +1891,7 @@ function playYtQueueTrack(idx) {
     playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1 },
     events: {
       onStateChange: e => {
+        if (e.data === YT.PlayerState.PLAYING) ytMusicSkipCount = 0;
         if (e.data === YT.PlayerState.ENDED) playYtQueueTrack(ytPlaylistIdx + 1);
       },
       onError: () => {
@@ -1932,13 +1933,16 @@ async function playPlaylistEmbed(name, embedUrl, provider, meta) {
 
     // Try resolving individual video IDs from backend (/api/yt-playlist) when deployed on Vercel/Node
     let resolvedIds = [];
+    let lookupMessage = '';
     if (window.location.protocol.startsWith('http') && !window.location.hostname.includes('googleusercontent')) {
       try {
         const res = await fetch(`/api/yt-playlist?list=${encodeURIComponent(meta.ytListId)}`);
         const data = await res.json();
         if (data && Array.isArray(data.videoIds) && data.videoIds.length) resolvedIds = data.videoIds;
+        else if (data && data.message) lookupMessage = data.message;
       } catch (e) {}
     }
+    if (!resolvedIds.length && lookupMessage) showToast(lookupMessage);
 
     const mountPl = () => {
       if (ytMusicPlayer && typeof ytMusicPlayer.destroy === 'function') {
