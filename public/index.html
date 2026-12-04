@@ -418,11 +418,16 @@
         <div class="flex items-center justify-between gap-2">
           <span id="active-playlist-title" class="text-xs font-semibold text-white/90 truncate">No playlist active</span>
           <div class="flex items-center gap-1.5 shrink-0">
+            <a id="btn-open-external-playlist" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] text-white">Open ↗</a>
+            <button id="btn-next-playlist-track" class="hidden px-2 py-1 rounded-lg bg-violet-500/40 hover:bg-violet-500/60 text-[11px] cursor-pointer">Next ⏭</button>
             <button id="btn-stop-playlist" class="hidden px-2 py-1 rounded-lg bg-rose-500/30 hover:bg-rose-500/50 text-[11px] cursor-pointer">Stop</button>
             <button id="btn-toggle-lofi-synth" class="px-2.5 py-1 rounded-lg bg-emerald-500/80 hover:bg-emerald-400 text-[11px] font-semibold cursor-pointer">▶ Lo-Fi Synth</button>
           </div>
         </div>
-        <iframe id="playlist-embed-frame" class="w-full h-44 rounded-xl hidden border border-white/10" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <div id="playlist-player-wrap" class="hidden w-full h-44 rounded-xl overflow-hidden border border-white/10 bg-black">
+          <div id="yt-music-player-target" class="w-full h-full"></div>
+          <iframe id="playlist-embed-frame" class="w-full h-full hidden border-0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
       </div>
     </div>
   </div>
@@ -1081,19 +1086,27 @@ function extractYouTubeId(url) {
 
 function parsePlaylistUrl(url) {
   if (!url) return null;
-  // YouTube Music or YouTube Playlist
+  // YouTube Music or YouTube Playlist (with optional v= video id)
   const ytListMatch = url.match(/[?&]list=([A-Za-z0-9_-]+)/);
+  const ytVid = extractYouTubeId(url);
   if (ytListMatch && (url.includes('youtube.com') || url.includes('youtu.be'))) {
+    const listId = ytListMatch[1];
     return {
       provider: url.includes('music.youtube.com') ? 'YouTube Music' : 'YouTube',
-      embedUrl: `https://www.youtube.com/embed/videoseries?list=${ytListMatch[1]}&autoplay=1&loop=1`
+      ytListId: listId,
+      ytVidId: ytVid || null,
+      rawUrl: url,
+      embedUrl: ytVid
+        ? `https://www.youtube.com/embed/${ytVid}?listType=playlist&list=${listId}&autoplay=1&loop=1`
+        : `https://www.youtube.com/embed?listType=playlist&list=${listId}&autoplay=1&loop=1`
     };
   }
   // Single YouTube video as music
-  const ytVid = extractYouTubeId(url);
   if (ytVid) {
     return {
       provider: 'YouTube',
+      ytVidId: ytVid,
+      rawUrl: url,
       embedUrl: `https://www.youtube.com/embed/${ytVid}?autoplay=1&loop=1&playlist=${ytVid}`
     };
   }
@@ -1102,6 +1115,7 @@ function parsePlaylistUrl(url) {
   if (spMatch) {
     return {
       provider: 'Spotify',
+      rawUrl: url,
       embedUrl: `https://open.spotify.com/embed/${spMatch[1]}/${spMatch[2]}?utm_source=generator&theme=0`
     };
   }
@@ -1857,15 +1871,76 @@ window.setSoundVol = (name, val) => {
   if (activeSoundNodes[name]) activeSoundNodes[name].setVol(soundVolumes[name]);
 };
 
-function playPlaylistEmbed(name, embedUrl, provider) {
+let ytMusicPlayer = null;
+let ytMusicSkipCount = 0;
+
+function playPlaylistEmbed(name, embedUrl, provider, meta) {
   const p = getPrefs();
-  p.lastPlaylist = { name, embedUrl, provider };
+  p.lastPlaylist = { name, embedUrl, provider, meta: meta || null };
   saveState();
   document.getElementById('active-playlist-title').textContent = `${provider}: ${name}`;
+  document.getElementById('playlist-player-wrap').classList.remove('hidden');
+  document.getElementById('btn-stop-playlist').classList.remove('hidden');
+
+  const extBtn = document.getElementById('btn-open-external-playlist');
+  if (meta && meta.rawUrl) { extBtn.href = meta.rawUrl; extBtn.classList.remove('hidden'); }
+  else extBtn.classList.add('hidden');
+
   const frame = document.getElementById('playlist-embed-frame');
+  const ytTarget = document.getElementById('yt-music-player-target');
+  const nextBtn = document.getElementById('btn-next-playlist-track');
+
+  if (meta && meta.ytListId) {
+    frame.classList.add('hidden'); frame.src = '';
+    ytTarget.classList.remove('hidden');
+    nextBtn.classList.remove('hidden');
+    ytMusicSkipCount = 0;
+    loadYouTubeIframeAPI();
+
+    const mountPl = () => {
+      if (ytMusicPlayer && typeof ytMusicPlayer.destroy === 'function') {
+        try { ytMusicPlayer.destroy(); } catch (e) {}
+      }
+      ytTarget.innerHTML = '<div id="yt-music-inner"></div>';
+      ytMusicPlayer = new YT.Player('yt-music-inner', {
+        width: '100%', height: '100%',
+        playerVars: {
+          listType: 'playlist', list: meta.ytListId,
+          autoplay: 1, loop: 1, playsinline: 1, rel: 0, modestbranding: 1
+        },
+        events: {
+          onReady: e => {
+            try { e.target.loadPlaylist({ list: meta.ytListId, listType: 'playlist', index: 0 }); } catch (err) {}
+          },
+          onError: e => {
+            if (ytMusicSkipCount < 5) {
+              ytMusicSkipCount++;
+              try { e.target.nextVideo(); } catch (err) {}
+            } else {
+              showToast('YouTube blocked embedding this playlist — click Open ↗ to play in YT Music');
+            }
+          }
+        }
+      });
+    };
+
+    if (window.YT && window.YT.Player) mountPl();
+    else {
+      const iv = setInterval(() => {
+        if (window.YT && window.YT.Player) { clearInterval(iv); mountPl(); }
+      }, 250);
+    }
+    return;
+  }
+
+  nextBtn.classList.add('hidden');
+  ytTarget.classList.add('hidden');
+  if (ytMusicPlayer && typeof ytMusicPlayer.destroy === 'function') {
+    try { ytMusicPlayer.destroy(); } catch (e) {}
+    ytMusicPlayer = null;
+  }
   frame.src = embedUrl;
   frame.classList.remove('hidden');
-  document.getElementById('btn-stop-playlist').classList.remove('hidden');
 }
 
 function renderMusicTabs() {
@@ -1891,8 +1966,8 @@ function renderMusicTabs() {
       </div>
     </div>`).join('');
 
-  if (p.lastPlaylist && document.getElementById('playlist-embed-frame').classList.contains('hidden')) {
-    playPlaylistEmbed(p.lastPlaylist.name, p.lastPlaylist.embedUrl, p.lastPlaylist.provider);
+  if (p.lastPlaylist && document.getElementById('playlist-player-wrap').classList.contains('hidden')) {
+    playPlaylistEmbed(p.lastPlaylist.name, p.lastPlaylist.embedUrl, p.lastPlaylist.provider, p.lastPlaylist.meta);
   }
 }
 
@@ -1903,7 +1978,7 @@ window.playCustomPlaylist = idx => {
   const cp = getPrefs().customPlaylists[idx];
   if (!cp) return;
   const parsed = parsePlaylistUrl(cp.url);
-  if (parsed) playPlaylistEmbed(cp.name, parsed.embedUrl, parsed.provider);
+  if (parsed) playPlaylistEmbed(cp.name, parsed.embedUrl, parsed.provider, parsed);
   else showToast('Could not parse playlist URL');
 };
 window.removeCustomPlaylist = idx => {
@@ -2295,10 +2370,20 @@ async function init() {
     renderSoundscapes();
   });
 
+  document.getElementById('btn-next-playlist-track').addEventListener('click', () => {
+    try { if (ytMusicPlayer && ytMusicPlayer.nextVideo) ytMusicPlayer.nextVideo(); } catch (e) {}
+  });
   document.getElementById('btn-stop-playlist').addEventListener('click', () => {
     const frame = document.getElementById('playlist-embed-frame');
     frame.src = ''; frame.classList.add('hidden');
+    if (ytMusicPlayer && typeof ytMusicPlayer.destroy === 'function') {
+      try { ytMusicPlayer.destroy(); } catch (e) {}
+      ytMusicPlayer = null;
+    }
+    document.getElementById('playlist-player-wrap').classList.add('hidden');
     document.getElementById('btn-stop-playlist').classList.add('hidden');
+    document.getElementById('btn-next-playlist-track').classList.add('hidden');
+    document.getElementById('btn-open-external-playlist').classList.add('hidden');
     document.getElementById('active-playlist-title').textContent = 'No playlist active';
     getPrefs().lastPlaylist = null; saveState();
   });
@@ -2326,7 +2411,7 @@ async function init() {
     document.getElementById('custom-playlist-name').value = '';
     document.getElementById('custom-playlist-url').value = '';
     saveState(); renderMusicTabs();
-    playPlaylistEmbed(n, parsed.embedUrl, parsed.provider);
+    playPlaylistEmbed(n, parsed.embedUrl, parsed.provider, parsed);
     showToast(`Saved & playing ${n}`);
   });
 
@@ -2531,7 +2616,6 @@ window.addEventListener('DOMContentLoaded', init);
 
 <script>
 (function() {
-  // Hydrate uploaded media (audio/images) from MongoDB
   fetch('/api/media').then(r => r.json()).then(d => {
     if (d && d.media && typeof MediaStore !== 'undefined') {
       Object.entries(d.media).forEach(([k, v]) => { MediaStore.cache[k] = v; });
@@ -2539,7 +2623,6 @@ window.addEventListener('DOMContentLoaded', init);
     }
   }).catch(() => {});
 
-  // Hydrate app state from MongoDB
   fetch('/api/state').then(r => r.json()).then(d => {
     if (d && d.initialized && d.state) {
       localStorage.setItem('flocus_clone_state_v2', JSON.stringify(d.state));
@@ -2549,7 +2632,6 @@ window.addEventListener('DOMContentLoaded', init);
     }
   }).catch(() => {});
 
-  // Sync MediaStore writes/deletes to MongoDB
   if (typeof MediaStore !== 'undefined') {
     const _put = MediaStore.put.bind(MediaStore);
     MediaStore.put = function(k, v) {
@@ -2563,7 +2645,6 @@ window.addEventListener('DOMContentLoaded', init);
     };
   }
 
-  // Sync state writes to MongoDB
   const _setItem = localStorage.setItem.bind(localStorage);
   localStorage.setItem = function(k, v) {
     _setItem(k, v);
