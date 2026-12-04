@@ -1873,8 +1873,39 @@ window.setSoundVol = (name, val) => {
 
 let ytMusicPlayer = null;
 let ytMusicSkipCount = 0;
+let ytPlaylistQueue = [];
+let ytPlaylistIdx = 0;
 
-function playPlaylistEmbed(name, embedUrl, provider, meta) {
+function playYtQueueTrack(idx) {
+  if (!ytPlaylistQueue.length) return;
+  ytPlaylistIdx = ((idx % ytPlaylistQueue.length) + ytPlaylistQueue.length) % ytPlaylistQueue.length;
+  const vid = ytPlaylistQueue[ytPlaylistIdx];
+  const ytTarget = document.getElementById('yt-music-player-target');
+  if (ytMusicPlayer && typeof ytMusicPlayer.loadVideoById === 'function') {
+    ytMusicPlayer.loadVideoById(vid);
+    return;
+  }
+  ytTarget.innerHTML = '<div id="yt-music-inner"></div>';
+  ytMusicPlayer = new YT.Player('yt-music-inner', {
+    width: '100%', height: '100%', videoId: vid,
+    playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1 },
+    events: {
+      onStateChange: e => {
+        if (e.data === YT.PlayerState.ENDED) playYtQueueTrack(ytPlaylistIdx + 1);
+      },
+      onError: () => {
+        if (ytMusicSkipCount < Math.min(8, ytPlaylistQueue.length)) {
+          ytMusicSkipCount++;
+          playYtQueueTrack(ytPlaylistIdx + 1);
+        } else {
+          showToast('Tracks blocked by YouTube — click Open ↗ to play in YT Music');
+        }
+      }
+    }
+  });
+}
+
+async function playPlaylistEmbed(name, embedUrl, provider, meta) {
   const p = getPrefs();
   p.lastPlaylist = { name, embedUrl, provider, meta: meta || null };
   saveState();
@@ -1895,12 +1926,31 @@ function playPlaylistEmbed(name, embedUrl, provider, meta) {
     ytTarget.classList.remove('hidden');
     nextBtn.classList.remove('hidden');
     ytMusicSkipCount = 0;
+    ytPlaylistQueue = [];
+    ytPlaylistIdx = 0;
     loadYouTubeIframeAPI();
+
+    // Try resolving individual video IDs from backend (/api/yt-playlist) when deployed on Vercel/Node
+    let resolvedIds = [];
+    if (window.location.protocol.startsWith('http') && !window.location.hostname.includes('googleusercontent')) {
+      try {
+        const res = await fetch(`/api/yt-playlist?list=${encodeURIComponent(meta.ytListId)}`);
+        const data = await res.json();
+        if (data && Array.isArray(data.videoIds) && data.videoIds.length) resolvedIds = data.videoIds;
+      } catch (e) {}
+    }
 
     const mountPl = () => {
       if (ytMusicPlayer && typeof ytMusicPlayer.destroy === 'function') {
         try { ytMusicPlayer.destroy(); } catch (e) {}
+        ytMusicPlayer = null;
       }
+      if (resolvedIds.length > 0) {
+        ytPlaylistQueue = resolvedIds;
+        playYtQueueTrack(0);
+        return;
+      }
+      // Fallback for static/local preview when backend is not running
       ytTarget.innerHTML = '<div id="yt-music-inner"></div>';
       ytMusicPlayer = new YT.Player('yt-music-inner', {
         width: '100%', height: '100%',
@@ -1909,15 +1959,12 @@ function playPlaylistEmbed(name, embedUrl, provider, meta) {
           autoplay: 1, loop: 1, playsinline: 1, rel: 0, modestbranding: 1
         },
         events: {
-          onReady: e => {
-            try { e.target.loadPlaylist({ list: meta.ytListId, listType: 'playlist', index: 0 }); } catch (err) {}
-          },
           onError: e => {
             if (ytMusicSkipCount < 5) {
               ytMusicSkipCount++;
               try { e.target.nextVideo(); } catch (err) {}
             } else {
-              showToast('YouTube blocked embedding this playlist — click Open ↗ to play in YT Music');
+              showToast('YouTube blocked playlist embed here — deploy to Vercel or click Open ↗');
             }
           }
         }
@@ -2371,6 +2418,7 @@ async function init() {
   });
 
   document.getElementById('btn-next-playlist-track').addEventListener('click', () => {
+    if (ytPlaylistQueue.length > 0) { playYtQueueTrack(ytPlaylistIdx + 1); return; }
     try { if (ytMusicPlayer && ytMusicPlayer.nextVideo) ytMusicPlayer.nextVideo(); } catch (e) {}
   });
   document.getElementById('btn-stop-playlist').addEventListener('click', () => {
@@ -2612,47 +2660,6 @@ async function init() {
 }
 
 window.addEventListener('DOMContentLoaded', init);
-</script>
-
-<script>
-(function() {
-  fetch('/api/media').then(r => r.json()).then(d => {
-    if (d && d.media && typeof MediaStore !== 'undefined') {
-      Object.entries(d.media).forEach(([k, v]) => { MediaStore.cache[k] = v; });
-      if (typeof applyTheme === 'function') applyTheme();
-    }
-  }).catch(() => {});
-
-  fetch('/api/state').then(r => r.json()).then(d => {
-    if (d && d.initialized && d.state) {
-      localStorage.setItem('flocus_clone_state_v2', JSON.stringify(d.state));
-      if (typeof loadState === 'function') { loadState(); renderModeAndChrome(); }
-    } else if (typeof state !== 'undefined') {
-      fetch('/api/state', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(state) });
-    }
-  }).catch(() => {});
-
-  if (typeof MediaStore !== 'undefined') {
-    const _put = MediaStore.put.bind(MediaStore);
-    MediaStore.put = function(k, v) {
-      _put(k, v);
-      fetch('/api/media', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ key: k, data: v }) }).catch(() => {});
-    };
-    const _del = MediaStore.del.bind(MediaStore);
-    MediaStore.del = function(k) {
-      _del(k);
-      fetch('/api/media?key=' + encodeURIComponent(k), { method: 'DELETE' }).catch(() => {});
-    };
-  }
-
-  const _setItem = localStorage.setItem.bind(localStorage);
-  localStorage.setItem = function(k, v) {
-    _setItem(k, v);
-    if (k === 'flocus_clone_state_v2') {
-      fetch('/api/state', { method: 'POST', headers: {'Content-Type':'application/json'}, body: v }).catch(() => {});
-    }
-  };
-})();
 </script>
 </body>
 </html>
