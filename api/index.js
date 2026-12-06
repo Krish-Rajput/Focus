@@ -1,162 +1,79 @@
-const { MongoClient } = require('mongodb');
+// Single serverless entry point (Vercel) / Express handler. Every request passes through here.
+const { getDb, storageMode } = require('../lib/db');
+const sec = require('../lib/security');
+const { send, parseBody } = require('../lib/http');
+const auth = require('../lib/auth');
+const admin = require('../lib/admin');
+const content = require('../lib/content');
+const { ytPlaylist } = require('../lib/yt');
 
-const MONGODB_URI = process.env.MONGODB_URI || '';
-const MONGODB_DB = process.env.MONGODB_DB || 'flocus';
+// method + path -> { handler, access }  access: 'public' | 'user' | 'admin' | 'plus_music'
+const ROUTES = {
+  'GET /api/health':                 { fn: health, access: 'public' },
+  'GET /api/auth/config':            { fn: authConfig, access: 'public' },
+  'GET /api/auth/me':                { fn: auth.me, access: 'public' },
+  'POST /api/auth/signup':           { fn: auth.signup, access: 'public' },
+  'POST /api/auth/login':            { fn: auth.login, access: 'public' },
+  'POST /api/auth/google':           { fn: auth.googleLogin, access: 'public' },
+  'POST /api/auth/logout':           { fn: auth.logout, access: 'public' },
+  'POST /api/auth/change-password':  { fn: auth.changePassword, access: 'user' },
 
-let cachedClient = null;
-let cachedDb = null;
-let memoryState = null;
-const memoryMedia = {};
+  'GET /api/config':                 { fn: content.getConfig, access: 'public' },
+  'GET /api/media':                  { fn: content.getMedia, access: 'public' },
+  'POST /api/media':                 { fn: content.putMedia, access: 'admin' },
+  'DELETE /api/media':               { fn: content.deleteMedia, access: 'admin' },
+  'GET /api/me/data':                { fn: content.getMyData, access: 'user' },
+  'PUT /api/me/data':                { fn: content.putMyData, access: 'user' },
 
-async function getDb() {
-  if (!MONGODB_URI) return null;
-  if (cachedDb) return cachedDb;
-  const client = new MongoClient(MONGODB_URI, {
-    maxPoolSize: 5,
-    serverSelectionTimeoutMS: 5000
-  });
-  await client.connect();
-  cachedClient = client;
-  cachedDb = client.db(MONGODB_DB);
-  return cachedDb;
+  'GET /api/admin/users':            { fn: admin.listUsers, access: 'admin' },
+  'POST /api/admin/users':           { fn: admin.createUser, access: 'admin' },
+  'POST /api/admin/users/action':    { fn: admin.userAction, access: 'admin' },
+  'POST /api/admin/entitlements':    { fn: admin.entitlements, access: 'admin' },
+  'GET /api/admin/audit':            { fn: admin.auditList, access: 'admin' },
+  'PUT /api/admin/config':           { fn: content.putConfig, access: 'admin' },
+
+  'GET /api/yt-playlist':            { fn: ytPlaylist, access: 'plus_music' }
+};
+
+async function health(ctx) {
+  return send(ctx.res, 200, { ok: true, storage: storageMode() });
+}
+async function authConfig(ctx) {
+  return send(ctx.res, 200, { googleClientId: process.env.GOOGLE_CLIENT_ID || '' });
 }
 
 module.exports = async (req, res) => {
-  res.setHeader('Content-Type', 'application/json');
-  const url = req.url || '';
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+
+  const pathname = new URL(req.url || '/', 'http://x').pathname.replace(/\/+$/, '') || '/';
+  const route = ROUTES[`${req.method} ${pathname}`];
+  if (!route) return send(res, 404, { error: 'Not found' });
+
+  if (!sec.csrfOk(req)) return send(res, 403, { error: 'Cross-site request blocked' });
 
   try {
     const db = await getDb();
+    const user = await sec.getSessionUser(req, db);
+    const ctx = { req, res, db, user, actor: user, body: parseBody(req), ip: sec.clientIp(req) };
 
-    if (url.includes('/api/yt-playlist')) {
-      const u = new URL(req.url, 'http://localhost');
-      const listId = u.searchParams.get('list') || '';
-      if (!listId) return res.status(400).json({ error: 'Missing list parameter' });
-      const ids = new Set();
-      try {
-        const resp = await fetch(`https://www.youtube.com/playlist?list=${encodeURIComponent(listId)}`, {
-          headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36', 'Accept-Language': 'en-US,en;q=0.9' }
-        });
-        const html = await resp.text();
-        const matches = html.matchAll(/"videoId":"([A-Za-z0-9_-]{11})"/g);
-        for (const m of matches) ids.add(m[1]);
-      } catch (e) {}
-      if (ids.size === 0) {
-        try {
-          const feedResp = await fetch(`https://www.youtube.com/feeds/videos.xml?playlist_id=${encodeURIComponent(listId)}`);
-          const xml = await feedResp.text();
-          const matches = xml.matchAll(/<yt:videoId>([A-Za-z0-9_-]{11})<\/yt:videoId>/g);
-          for (const m of matches) ids.add(m[1]);
-        } catch (e) {}
-      }
-      return res.status(200).json({ ok: true, listId, videoIds: Array.from(ids) });
+    if (route.access === 'user' && !user) return send(res, 401, { error: 'Please sign in' });
+    if (route.access === 'admin') {
+      if (!user) return send(res, 401, { error: 'Please sign in' });
+      if (user.role !== 'admin') return send(res, 403, { error: 'Admins only' });
     }
-
-    if (url.includes('/api/auth/config')) {
-      return res.status(200).json({ googleClientId: process.env.GOOGLE_CLIENT_ID || '' });
+    if (route.access === 'plus_music') {
+      if (!user) return send(res, 401, { error: 'Please sign in to use custom playlists' });
+      const { effectiveFeatures } = require('../lib/users');
+      if (!effectiveFeatures(user).plus_music) return send(res, 403, { error: 'Custom music playlists have not been enabled for your account. Ask the admin.' });
     }
-
-    if (url.includes('/api/health')) {
-      return res.status(200).json({
-        ok: true,
-        service: 'flocus-clone',
-        storage: db ? 'mongodb' : 'memory-fallback'
-      });
-    }
-
-    if (url.includes('/api/state')) {
-      if (req.method === 'GET') {
-        if (db) {
-          const doc = await db.collection('app_state').findOne({ _id: 'global' });
-          if (!doc || !doc.state) return res.status(200).json({ initialized: false });
-          return res.status(200).json({ initialized: true, state: doc.state });
-        }
-        return res.status(200).json(memoryState ? { initialized: true, state: memoryState } : { initialized: false });
-      }
-
-      if (req.method === 'POST') {
-        const body = req.body;
-        if (!body || !body.users) return res.status(400).json({ error: 'Invalid state payload' });
-        if (db) {
-          await db.collection('app_state').updateOne(
-            { _id: 'global' },
-            { $set: { state: body, updatedAt: new Date() } },
-            { upsert: true }
-          );
-        } else {
-          memoryState = body;
-        }
-        return res.status(200).json({ ok: true });
-      }
-    }
-
-    if (url.includes('/api/media')) {
-      if (req.method === 'GET') {
-        if (db) {
-          const docs = await db.collection('media').find({}).toArray();
-          const map = {};
-          docs.forEach(d => { map[d._id] = d.data; });
-          return res.status(200).json({ media: map });
-        }
-        return res.status(200).json({ media: memoryMedia });
-      }
-
-      if (req.method === 'POST') {
-        const { key, data } = req.body || {};
-        if (!key || !data) return res.status(400).json({ error: 'Missing key or data' });
-        if (db) {
-          await db.collection('media').updateOne(
-            { _id: key },
-            { $set: { data, updatedAt: new Date() } },
-            { upsert: true }
-          );
-        } else {
-          memoryMedia[key] = data;
-        }
-        return res.status(200).json({ ok: true });
-      }
-
-      if (req.method === 'DELETE') {
-        const key = req.query && req.query.key;
-        if (!key) return res.status(400).json({ error: 'Missing key' });
-        if (db) await db.collection('media').deleteOne({ _id: key });
-        else delete memoryMedia[key];
-        return res.status(200).json({ ok: true });
-      }
-    }
-
-    if (url.includes('/api/admin/entitlements') && req.method === 'POST') {
-      const { userIds, plusFeatures, adminNote } = req.body || {};
-      if (!Array.isArray(userIds)) return res.status(400).json({ error: 'Invalid request' });
-
-      let current = memoryState;
-      if (db) {
-        const doc = await db.collection('app_state').findOne({ _id: 'global' });
-        current = doc && doc.state;
-      }
-      if (!current) return res.status(404).json({ error: 'State not initialized' });
-
-      current.users = current.users.map(u => (userIds.includes(u.id) ? { ...u, plusFeatures: plusFeatures || {} } : u));
-      if (adminNote) {
-        current.auditLog = current.auditLog || [];
-        current.auditLog.unshift({ ts: new Date().toISOString(), msg: adminNote });
-      }
-
-      if (db) {
-        await db.collection('app_state').updateOne(
-          { _id: 'global' },
-          { $set: { state: current, updatedAt: new Date() } },
-          { upsert: true }
-        );
-      } else {
-        memoryState = current;
-      }
-      return res.status(200).json({ ok: true, users: current.users });
-    }
-
-    return res.status(404).json({ error: 'Not found' });
+    return await route.fn(ctx);
   } catch (err) {
-    console.error('API Error:', err);
-    return res.status(500).json({ error: 'Database error', detail: err.message });
+    if (err && err.code === 'NOT_CONFIGURED') {
+      console.error('[flocus] configuration error:', err.message);
+      return send(res, 503, { error: 'Server is not configured yet', detail: err.message });
+    }
+    console.error('API error:', err);
+    return send(res, 500, { error: 'Something went wrong. Please try again.' });
   }
 };

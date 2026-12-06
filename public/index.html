@@ -203,9 +203,9 @@
           <span id="header-plus-tag" class="plus-badge hidden">PLUS</span>
         </div>
 
-        <button id="btn-user-pill" class="glass-pill px-3 py-1.5 rounded-full flex items-center gap-2 text-xs font-medium text-white/90 cursor-pointer" title="Account & Sign In">
+        <button id="btn-user-pill" class="glass-pill px-3 py-1.5 rounded-full flex items-center gap-2 text-xs font-medium text-white/90 cursor-pointer whitespace-nowrap max-w-[85vw]" title="Account & Sign In">
           <span id="user-avatar-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-          <span id="header-user-name">Alex Rivera</span>
+          <span id="header-user-name" class="truncate max-w-[7rem] sm:max-w-[12rem]">Alex Rivera</span>
           <span id="header-user-plan" class="text-[10px] px-1.5 py-0.5 rounded-full bg-white/15 text-white/80">Free</span>
         </button>
 
@@ -284,7 +284,7 @@
 
     <!-- BOTTOM TOOLBAR -->
     <footer class="ui-chrome flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2 min-w-0">
         <button id="btn-open-tasks" class="glass-pill px-3.5 py-2 rounded-full flex items-center gap-2 text-xs sm:text-sm font-medium cursor-pointer">
           <span>✓</span><span>Tasks</span>
           <span id="tasks-count-badge" class="text-[11px] px-1.5 py-0.2 rounded-full bg-white/15">0</span>
@@ -301,19 +301,19 @@
         </button>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center justify-end gap-2 min-w-0 ml-auto">
         <button id="btn-streak-pill" class="glass-pill px-3 py-2 rounded-full flex items-center gap-1.5 text-xs sm:text-sm font-semibold cursor-pointer" title="View Focus Stats">
           <span>🔥</span><span id="streak-count-label">0</span>
         </button>
 
         <div class="glass-pill p-1 rounded-full flex items-center gap-1">
-          <button data-mode="ambient" class="mode-btn px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer">Ambient</button>
-          <button data-mode="home" class="mode-btn px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer">Home</button>
-          <button data-mode="focus" class="mode-btn px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer">Focus</button>
+          <button data-mode="ambient" class="mode-btn px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer">Ambient</button>
+          <button data-mode="home" class="mode-btn px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer">Home</button>
+          <button data-mode="focus" class="mode-btn px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer">Focus</button>
         </div>
 
         <button id="btn-open-settings" class="glass-pill p-2.5 rounded-full text-sm cursor-pointer" title="Settings">⚙️</button>
-        <button id="btn-fullscreen" class="glass-pill p-2.5 rounded-full text-sm cursor-pointer" title="Toggle Fullscreen">⛶</button>
+        <button id="btn-fullscreen" class="glass-pill p-2.5 rounded-full text-sm cursor-pointer hidden sm:block" title="Toggle Fullscreen">⛶</button>
       </div>
     </footer>
   </div>
@@ -334,7 +334,7 @@
 
   <!-- 1. TASKS DRAWER -->
   <div id="modal-tasks" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-start p-4 sm:p-6 bg-black/40 backdrop-blur-sm">
-    <div class="glass rounded-3xl w-full max-w-md max-h-[82vh] flex flex-col overflow-hidden">
+    <div class="glass rounded-3xl w-full max-w-md max-h-[82dvh] flex flex-col overflow-hidden">
       <div class="p-5 border-b border-white/10 flex items-center justify-between">
         <div>
           <h2 class="text-lg font-bold flex items-center gap-2">Tasks <span id="tasks-plan-badge" class="plus-badge">3 Free</span></h2>
@@ -344,8 +344,8 @@
       </div>
       <div class="p-4 border-b border-white/10 space-y-2.5">
         <div class="flex gap-2">
-          <input id="new-task-input" type="text" placeholder="Type your priority..." class="flex-1 bg-white/10 border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white placeholder-white/45 focus:outline-none focus:border-violet-400" />
-          <button id="btn-add-task" class="px-4 py-2 rounded-xl bg-violet-500 hover:bg-violet-400 text-sm font-semibold cursor-pointer">+ Add</button>
+          <input id="new-task-input" type="text" placeholder="Type your priority..." class="flex-1 min-w-0 bg-white/10 border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white placeholder-white/45 focus:outline-none focus:border-violet-400" />
+          <button id="btn-add-task" class="shrink-0 px-4 py-2 rounded-xl bg-violet-500 hover:bg-violet-400 text-sm font-semibold cursor-pointer">+ Add</button>
         </div>
         <div id="task-plus-controls" class="flex flex-wrap items-center gap-2 text-xs">
           <select id="new-task-emoji" class="bg-white/10 border border-white/15 rounded-lg px-2 py-1 text-white">
@@ -378,7 +378,7 @@
 
   <!-- 2. SOUNDS & MUSIC DRAWER -->
   <div id="modal-sounds" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-start p-4 sm:p-6 bg-black/40 backdrop-blur-sm">
-    <div class="glass rounded-3xl w-full max-w-lg max-h-[86vh] flex flex-col overflow-hidden">
+    <div class="glass rounded-3xl w-full max-w-lg max-h-[86dvh] flex flex-col overflow-hidden">
       <div class="p-5 border-b border-white/10 flex items-center justify-between">
         <div>
           <h2 class="text-lg font-bold">Sounds & Music</h2>
@@ -448,7 +448,7 @@
 
   <!-- 3. NOTEPAD DRAWER -->
   <div id="modal-notepad" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-start p-4 sm:p-6 bg-black/40 backdrop-blur-sm">
-    <div class="glass rounded-3xl w-full max-w-md h-[72vh] flex flex-col overflow-hidden">
+    <div class="glass rounded-3xl w-full max-w-md h-[72dvh] flex flex-col overflow-hidden">
       <div class="p-5 border-b border-white/10 flex items-center justify-between">
         <div>
           <h2 class="text-lg font-bold flex items-center gap-2">Notepad <span id="notepad-modal-badge" class="plus-badge">PLUS</span></h2>
@@ -477,7 +477,7 @@
 
   <!-- 4. FULL SETTINGS MODAL -->
   <div id="modal-settings" class="hidden fixed inset-0 z-40 flex items-center justify-center p-3 sm:p-6 bg-black/55 backdrop-blur-md">
-    <div class="glass rounded-3xl w-full max-w-4xl h-[86vh] flex flex-col sm:flex-row overflow-hidden">
+    <div class="glass rounded-3xl w-full max-w-4xl h-[86dvh] flex flex-col sm:flex-row overflow-hidden">
       <aside class="w-full sm:w-56 border-b sm:border-b-0 sm:border-r border-white/10 p-3 sm:p-4 flex sm:flex-col gap-1 overflow-x-auto sm:overflow-y-auto custom-scroll shrink-0">
         <div class="hidden sm:flex items-center justify-between mb-3 px-2">
           <span class="text-sm font-bold tracking-wide text-white/90">Settings</span>
@@ -671,7 +671,7 @@
               <p class="text-xs text-white/70">Generate a shareable link containing your Theme, Timer, Clock, Sounds, and Quotes configuration.</p>
               <div class="flex gap-2">
                 <button id="btn-generate-share" class="px-4 py-2 rounded-xl bg-violet-500 hover:bg-violet-400 text-xs font-semibold cursor-pointer">Generate Setup Link</button>
-                <input id="share-link-output" type="text" readonly placeholder="Click Generate Setup Link..." class="flex-1 bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-white/85" />
+                <input id="share-link-output" type="text" readonly placeholder="Click Generate Setup Link..." class="flex-1 min-w-0 bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-white/85" />
                 <button id="btn-copy-share" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs cursor-pointer">Copy</button>
               </div>
             </div>
@@ -680,9 +680,16 @@
           <!-- TAB: ACCOUNT -->
           <div id="stab-account" class="hidden space-y-4">
             <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
-              <h4 class="text-sm font-bold">Active Account & User Switcher</h4>
-              <p class="text-xs text-white/70">Switch between users to immediately preview how Free vs Admin-granted Plus features behave for each user.</p>
-              <div id="account-users-list" class="space-y-2"></div>
+              <h4 class="text-sm font-bold">Your Account</h4>
+              <div id="account-users-list" class="space-y-2 text-xs"></div>
+            </div>
+            <div id="account-password-card" class="hidden p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2.5 text-xs">
+              <h4 class="text-sm font-bold">Change password</h4>
+              <p id="account-pw-banner" class="hidden text-amber-200">Your administrator gave you a temporary password — please choose your own now.</p>
+              <input id="acct-current-pw" type="password" autocomplete="current-password" placeholder="Current password" class="w-full bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-white placeholder-white/45" />
+              <input id="acct-new-pw" type="password" autocomplete="new-password" placeholder="New password (min. 8 characters)" class="w-full bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-white placeholder-white/45" />
+              <button id="btn-acct-change-pw" class="px-4 py-2 rounded-xl bg-violet-500 hover:bg-violet-400 font-semibold cursor-pointer">Update password</button>
+              <p class="text-white/50">Changing your password signs you out on all your other devices.</p>
             </div>
           </div>
 
@@ -706,7 +713,7 @@
 
   <!-- 5. ADMIN PANEL (Users & Plus + Sound Sources + Theme Tray) -->
   <div id="modal-admin" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/65 backdrop-blur-md">
-    <div class="glass rounded-3xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden border border-amber-400/30">
+    <div class="glass rounded-3xl w-full max-w-5xl max-h-[90dvh] flex flex-col overflow-hidden border border-amber-400/30">
       <div class="px-6 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-amber-500/15 to-pink-500/15">
         <div>
           <h2 class="text-lg font-extrabold flex items-center gap-2">🛡️ Admin Control Center</h2>
@@ -734,14 +741,15 @@
             <input id="admin-new-user-email" type="email" placeholder="Email" class="w-1/2 bg-white/10 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs text-white" />
             <button id="btn-admin-add-user" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold cursor-pointer">+</button>
           </div>
-          <div id="admin-users-list" class="space-y-2 max-h-[46vh] overflow-y-auto custom-scroll pr-1"></div>
+          <div id="admin-temp-pass-box" class="hidden p-3 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 text-[11px] text-white/80"></div>
+          <div id="admin-users-list" class="space-y-2 max-h-[46dvh] overflow-y-auto custom-scroll pr-1"></div>
         </div>
 
         <div class="md:col-span-7 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-xs font-bold uppercase tracking-wider text-white/70">2. Grant / Revoke Plus Features</h3>
-              <p id="admin-selection-summary" class="text-xs text-amber-200 mt-0.5">Select 1 or more users on the left</p>
+              <p id="admin-selection-summary" class="text-xs text-amber-200 mt-0.5">Select 1 or more users first</p>
             </div>
             <div class="flex gap-2">
               <button id="btn-admin-grant-all" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-semibold text-slate-950 cursor-pointer">✓ Grant Full Plus</button>
@@ -786,7 +794,7 @@
             </label>
           </div>
           <div class="flex gap-2">
-            <input id="admin-new-theme-url" type="text" placeholder="Paste Pinterest image URL (i.pinimg.com / pin) or direct image link..." class="flex-1 bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-white" />
+            <input id="admin-new-theme-url" type="text" placeholder="Paste Pinterest image URL (i.pinimg.com / pin) or direct image link..." class="flex-1 min-w-0 bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-white" />
             <button id="btn-admin-add-theme" class="px-4 py-2 rounded-xl bg-violet-500 hover:bg-violet-400 text-xs font-semibold cursor-pointer">Add to Tray</button>
           </div>
         </div>
@@ -818,27 +826,18 @@
 
       <div id="auth-form-fields" class="space-y-3 text-xs">
         <input id="auth-name" type="text" placeholder="Full Name" class="hidden w-full bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5 text-white placeholder-white/45" />
-        <input id="auth-email" type="email" placeholder="Email address" class="w-full bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5 text-white placeholder-white/45" />
-        <input id="auth-password" type="password" placeholder="Password" class="w-full bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5 text-white placeholder-white/45" />
-        <button id="btn-auth-submit" class="w-full py-2.5 rounded-xl bg-violet-500 hover:bg-violet-400 font-bold text-sm text-white cursor-pointer">Sign In</button>
+        <input id="auth-email" type="email" autocomplete="email" placeholder="Email address" class="w-full bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5 text-white placeholder-white/45" />
+        <input id="auth-password" type="password" autocomplete="current-password" placeholder="Password (min. 8 characters)" class="w-full bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5 text-white placeholder-white/45" />
+        <p id="auth-error" class="hidden text-rose-300" role="alert"></p>
+        <button id="btn-auth-submit" class="w-full py-2.5 rounded-xl bg-violet-500 hover:bg-violet-400 disabled:opacity-60 font-bold text-sm text-white cursor-pointer">Sign In</button>
       </div>
 
-      <div class="flex items-center gap-3 text-[11px] text-white/45">
-        <div class="flex-1 h-px bg-white/15"></div><span>OR</span><div class="flex-1 h-px bg-white/15"></div>
-      </div>
-
-      <div id="google-signin-wrap" class="space-y-2">
-        <div id="g_id_signin_btn" class="flex justify-center"></div>
-        <button id="btn-google-fallback" class="w-full py-2.5 rounded-xl bg-white text-slate-900 hover:bg-white/90 font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer">
-          <span>G</span><span>Continue with Google</span>
-        </button>
-      </div>
-
-      <div id="auth-demo-google-box" class="hidden p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2 text-xs">
-        <div class="text-white/75 font-semibold">Select a Google Account (Local / No OAuth Client ID):</div>
-        <div class="flex gap-2">
-          <input id="google-sim-email" type="email" placeholder="yourname@gmail.com" class="flex-1 bg-white/10 border border-white/15 rounded-lg px-2.5 py-1.5 text-white" />
-          <button id="btn-google-sim-go" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-semibold cursor-pointer">Continue</button>
+      <div id="google-section" class="hidden space-y-5">
+        <div class="flex items-center gap-3 text-[11px] text-white/45">
+          <div class="flex-1 h-px bg-white/15"></div><span>OR</span><div class="flex-1 h-px bg-white/15"></div>
+        </div>
+        <div id="google-signin-wrap" class="space-y-2">
+          <div id="g_id_signin_btn" class="flex justify-center min-h-[44px]"></div>
         </div>
       </div>
     </div>
@@ -1025,26 +1024,8 @@ const LED_FONT = {
 };
 
 // ==================== STATE ====================
-const STORAGE_KEY = 'flocus_clone_state_v2';
-
-function hashPass(str) {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return 'h_' + (h >>> 0).toString(16);
-}
-
-function createDefaultUsers() {
-  return [
-    { id: 'admin1', name: 'Flocus Admin', email: 'admin@flocus.app', passwordHash: hashPass('FlocusAdmin@2026'), role: 'admin', provider: 'email', plusFeatures: Object.fromEntries(PLUS_FEATURES.map(f => [f.key, true])) },
-    { id: 'u1', name: 'Alex Rivera', email: 'alex@studio.io', passwordHash: hashPass('Focus@123'), role: 'Member', provider: 'email', plusFeatures: {} },
-    { id: 'u2', name: 'Maya Lin', email: 'maya@uni.edu', passwordHash: hashPass('Focus@123'), role: 'Student', provider: 'email', plusFeatures: { plus_tasks: true, plus_themes: true, plus_sounds: true } },
-    { id: 'u3', name: 'Samira Patel', email: 'samira@design.co', passwordHash: hashPass('Focus@123'), role: 'Designer', provider: 'email', plusFeatures: Object.fromEntries(PLUS_FEATURES.map(f => [f.key, true])) },
-    { id: 'u4', name: 'Jordan Kim', email: 'jordan@dev.org', passwordHash: hashPass('Focus@123'), role: 'Engineer', provider: 'email', plusFeatures: {} }
-  ];
-}
+const STORAGE_KEY = 'flocus_clone_state_v3';
+const GUEST_USER = { id: 'guest', name: 'Guest', email: '', role: 'guest', provider: 'none', plusFeatures: {} };
 
 function createDefaultUserPrefs(name) {
   return {
@@ -1076,44 +1057,117 @@ function createDefaultUserPrefs(name) {
   };
 }
 
+// `state.users` now only ever holds the ONE person using this browser (a guest, or the account the server verified).
+// Accounts, passwords and feature grants live on the server — never in the browser.
 let state = {
-  users: createDefaultUsers(),
-  activeUserId: 'u1',
-  selectedAdminUserIds: ['u1'],
+  users: [GUEST_USER],
+  activeUserId: 'guest',
+  selectedAdminUserIds: [],
   userPrefs: {},
-  soundOverrides: {}, // soundName -> { type: 'yt'|'file', ytUrl?, ytId?, mediaKey?, fileName? }
-  themeOverrides: {}, // themeId -> { url?, mediaKey? }
-  customTrayThemes: [], // { id, name, cat, plus, url?, mediaKey? }
-  auditLog: [
-    { ts: 'Today', msg: 'Admin granted Full Plus to Samira Patel' },
-    { ts: 'Today', msg: 'Admin granted Tasks, Themes, Sounds to Maya Lin' }
-  ]
+  soundOverrides: {},   // soundName -> { type: 'yt'|'file', ytUrl?, ytId?, mediaKey?, fileName? }   (admin-managed, shared)
+  themeOverrides: {},   // themeId -> { url?, mediaKey? }                                              (admin-managed, shared)
+  customTrayThemes: [], // { id, name, cat, plus, url?, mediaKey? }                                    (admin-managed, shared)
+  auditLog: []
 };
+let adminUsers = [];    // admin only: every account, fetched from the server
+let authCfg = { googleClientId: '' };
+
+const escapeHtml = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+async function api(method, path, body) {
+  try {
+    const r = await fetch(path, {
+      method, credentials: 'same-origin',
+      headers: body ? { 'Content-Type': 'application/json' } : {},
+      body: body ? JSON.stringify(body) : undefined
+    });
+    let data = {}; try { data = await r.json(); } catch (e) {}
+    return { ok: r.ok, status: r.status, data };
+  } catch (e) {
+    return { ok: false, status: 0, data: { error: 'Network error — check your connection' } };
+  }
+}
+
+function mergeDeep(base, extra) {
+  if (!extra || typeof extra !== 'object' || Array.isArray(extra)) return base;
+  const out = Array.isArray(base) ? base.slice() : { ...base };
+  Object.keys(extra).forEach(k => {
+    const b = base ? base[k] : undefined, e = extra[k];
+    out[k] = (b && typeof b === 'object' && !Array.isArray(b) && e && typeof e === 'object' && !Array.isArray(e)) ? mergeDeep(b, e) : e;
+  });
+  return out;
+}
+
+function setCurrentUser(u) {
+  const user = u || GUEST_USER;
+  state.users = [user];
+  state.activeUserId = user.id;
+  state.selectedAdminUserIds = [];
+  if (!state.userPrefs[user.id]) state.userPrefs[user.id] = createDefaultUserPrefs(user.name);
+}
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('flocus_clone_state_v1');
+    const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && Array.isArray(parsed.users) && parsed.users.length) {
-        state = Object.assign(state, parsed);
+      ['userPrefs', 'soundOverrides', 'themeOverrides', 'customTrayThemes'].forEach(k => { if (parsed && parsed[k]) state[k] = parsed[k]; });
+    } else {
+      // One-time migration from the old demo build: keep the preferences, drop every stored fake account and password hash.
+      const old = JSON.parse(localStorage.getItem('flocus_clone_state_v2') || 'null');
+      if (old) {
+        const prefs = old.userPrefs && old.userPrefs[old.activeUserId];
+        if (prefs) state.userPrefs.guest = prefs;
+        state.soundOverrides = old.soundOverrides || {};
+        state.themeOverrides = old.themeOverrides || {};
+        state.customTrayThemes = old.customTrayThemes || [];
       }
     }
   } catch (e) {}
+  try { localStorage.removeItem('flocus_clone_state_v2'); localStorage.removeItem('flocus_clone_state_v1'); } catch (e) {}
   state.soundOverrides = state.soundOverrides || {};
   state.themeOverrides = state.themeOverrides || {};
   state.customTrayThemes = state.customTrayThemes || [];
-  state.users.forEach(u => {
-    if (!state.userPrefs[u.id]) state.userPrefs[u.id] = createDefaultUserPrefs(u.name);
-  });
+  setCurrentUser(GUEST_USER);
 }
 
-function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+// ---- saving: local cache immediately, server shortly after ----
+let syncTimer = null, lastPrefsJson = '', lastConfigJson = '';
+const SYNC_EVERY_MS = 6000;
+
+function persistLocal() {
+  try {
+    const { userPrefs, soundOverrides, themeOverrides, customTrayThemes } = state;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ userPrefs, soundOverrides, themeOverrides, customTrayThemes }));
+  } catch (e) {}
 }
+function saveState() {
+  persistLocal();
+  if (!syncTimer) syncTimer = setTimeout(() => { syncTimer = null; syncToServer(); }, SYNC_EVERY_MS);
+}
+async function syncToServer() {
+  const u = getActiveUser();
+  if (u.role !== 'admin' && u.role !== 'user') return; // guests are local-only
+  const prefs = state.userPrefs[u.id];
+  const prefsJson = JSON.stringify(prefs || {});
+  if (prefs && prefsJson !== lastPrefsJson) {
+    const r = await api('PUT', '/api/me/data', { data: prefs });
+    if (r.ok) lastPrefsJson = prefsJson;
+    else if (r.status === 401) { await sessionLost(); return; }
+  }
+  if (u.role === 'admin') {
+    const cfg = { soundOverrides: state.soundOverrides, themeOverrides: state.themeOverrides, customTrayThemes: state.customTrayThemes };
+    const cj = JSON.stringify(cfg);
+    if (cj !== lastConfigJson) {
+      const r = await api('PUT', '/api/admin/config', cfg);
+      if (r.ok) lastConfigJson = cj; else if (r.status === 413) showToast('Admin content is too large to save');
+    }
+  }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { clearTimeout(syncTimer); syncTimer = null; syncToServer(); } });
 
 function getActiveUser() {
-  return state.users.find(u => u.id === state.activeUserId) || state.users[0];
+  return state.users[0] || GUEST_USER;
 }
 
 function getPrefs() {
@@ -1755,6 +1809,9 @@ function renderModeAndChrome() {
   const plusCount = countUserPlus(u);
 
   document.getElementById('header-user-name').textContent = u.name;
+  const signedIn = u.role === 'admin' || u.role === 'user';
+  document.getElementById('btn-user-pill').style.display = signedIn ? '' : 'none';
+  document.getElementById('btn-open-auth').style.display = signedIn ? 'none' : '';
   const isAdmin = u.role === 'admin';
   document.getElementById('btn-open-admin').classList.toggle('hidden', !isAdmin);
   document.getElementById('btn-open-admin').classList.toggle('flex', isAdmin);
@@ -1783,7 +1840,7 @@ function renderModeAndChrome() {
 
   document.querySelectorAll('.mode-btn').forEach(b => {
     const active = b.dataset.mode === p.mode;
-    b.className = `mode-btn px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer ${active ? 'bg-white text-slate-900' : 'text-white/75 hover:text-white'}`;
+    b.className = `mode-btn px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer ${active ? 'bg-white text-slate-900' : 'text-white/75 hover:text-white'}`;
   });
 
   document.getElementById('btn-streak-pill').classList.toggle('hidden', !(p.mode === 'focus' && p.timer.showStreak));
@@ -1962,6 +2019,7 @@ function playYtQueueTrack(idx) {
     playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1 },
     events: {
       onStateChange: e => {
+        if (e.data === YT.PlayerState.PLAYING) ytMusicSkipCount = 0;
         if (e.data === YT.PlayerState.ENDED) playYtQueueTrack(ytPlaylistIdx + 1);
       },
       onError: () => {
@@ -2003,13 +2061,16 @@ async function playPlaylistEmbed(name, embedUrl, provider, meta) {
 
     // Try resolving individual video IDs from backend (/api/yt-playlist) when deployed on Vercel/Node
     let resolvedIds = [];
+    let lookupMessage = '';
     if (window.location.protocol.startsWith('http') && !window.location.hostname.includes('googleusercontent')) {
       try {
-        const res = await fetch(`/api/yt-playlist?list=${encodeURIComponent(meta.ytListId)}`);
+        const res = await fetch(`/api/yt-playlist?list=${encodeURIComponent(meta.ytListId)}`, { credentials: 'same-origin' });
         const data = await res.json();
         if (data && Array.isArray(data.videoIds) && data.videoIds.length) resolvedIds = data.videoIds;
+        else if (data && (data.message || data.error)) lookupMessage = data.message || data.error;
       } catch (e) {}
     }
+    if (!resolvedIds.length && lookupMessage) showToast(lookupMessage);
 
     const mountPl = () => {
       if (ytMusicPlayer && typeof ytMusicPlayer.destroy === 'function') {
@@ -2197,14 +2258,7 @@ function renderSettingsModal() {
   document.getElementById('opt-clear-mode').checked = p.extras.clearMode;
   document.getElementById('opt-prevent-sleep').checked = p.extras.preventSleep;
 
-  document.getElementById('account-users-list').innerHTML = state.users.map(u => {
-    const cnt = countUserPlus(u), active = u.id === state.activeUserId;
-    return `
-      <div class="p-3 rounded-xl border ${active ? 'bg-violet-500/20 border-violet-400' : 'bg-white/5 border-white/10'} flex items-center justify-between gap-2 text-xs">
-        <div><div class="font-bold">${u.name} <span class="text-white/50 font-normal">(${u.email})</span></div><div class="text-[11px] text-white/60">${cnt === PLUS_FEATURES.length ? 'Full Plus' : cnt > 0 ? `Custom Plus (${cnt}/${PLUS_FEATURES.length})` : 'Free Plan'}</div></div>
-        <button onclick="switchActiveUser('${u.id}')" class="px-3 py-1.5 rounded-lg ${active ? 'bg-white text-slate-900 font-semibold' : 'bg-white/15 text-white'} cursor-pointer">${active ? 'Active' : 'Switch'}</button>
-      </div>`;
-  }).join('');
+  renderAccountTab();
 }
 
 window.setThemeCat = c => { activeThemeCat = c; renderSettingsModal(); };
@@ -2221,38 +2275,40 @@ window.selectClockFont = id => {
   getPrefs().clock.fontStyle = id;
   saveState(); renderClock(); renderFocusTimer(); renderSettingsModal();
 };
-window.switchActiveUser = id => {
-  state.activeUserId = id; saveState();
-  renderModeAndChrome(); renderSettingsModal(); renderTasks(); renderSoundscapes();
-  showToast(`Switched active user to ${getActiveUser().name}`);
-};
-
 // ==================== ADMIN MODAL (Users, Sound Sources, Theme Tray) ====================
 function renderAdminModal() {
-  // 1. Users & Plus
-  document.getElementById('admin-users-list').innerHTML = state.users.map(u => {
+  // 1. Users & Plus (live from the server)
+  const me = getActiveUser();
+  const nonAdmins = adminUsers.filter(u => u.role !== 'admin');
+  document.getElementById('admin-users-list').innerHTML = adminUsers.map(u => {
     const selected = state.selectedAdminUserIds.includes(u.id);
-    const cnt = countUserPlus(u);
-    const isActive = u.id === state.activeUserId;
+    const isAdminRow = u.role === 'admin', isMe = u.id === me.id;
+    const cnt = PLUS_FEATURES.filter(f => u.plusFeatures && u.plusFeatures[f.key]).length;
+    const act = (label, action, role) => `<button onclick="adminUserAction('${u.id}','${action}'${role ? `,'${role}'` : ''})" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] cursor-pointer">${label}</button>`;
     return `
-      <div class="p-3 rounded-2xl border ${selected ? 'bg-amber-500/15 border-amber-400/60' : 'bg-white/5 border-white/10'} flex items-center justify-between gap-2">
-        <label class="flex items-center gap-2.5 flex-1 cursor-pointer">
-          <input type="checkbox" ${selected ? 'checked' : ''} onchange="toggleAdminUserSelect('${u.id}')" class="accent-amber-400 w-4 h-4" />
-          <div class="min-w-0">
-            <div class="text-xs font-bold truncate flex items-center gap-1.5"><span>${u.name}</span>${isActive ? '<span class="text-[9px] px-1.5 rounded bg-emerald-500/30 text-emerald-200">Viewing</span>' : ''}</div>
-            <div class="text-[11px] text-white/55 truncate">${u.email}</div>
-          </div>
-        </label>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <span class="text-[10px] px-2 py-0.5 rounded-full ${cnt === PLUS_FEATURES.length ? 'bg-emerald-500/30 text-emerald-200' : cnt > 0 ? 'bg-amber-500/30 text-amber-200' : 'bg-white/10 text-white/60'}">${cnt}/${PLUS_FEATURES.length}</span>
-          <button onclick="switchActiveUser('${u.id}')" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] cursor-pointer">View</button>
+      <div class="p-3 rounded-2xl border ${selected ? 'bg-amber-500/15 border-amber-400/60' : 'bg-white/5 border-white/10'} space-y-2 ${u.disabled ? 'opacity-60' : ''}">
+        <div class="flex items-center justify-between gap-2">
+          <label class="flex items-center gap-2.5 flex-1 min-w-0 ${isAdminRow ? '' : 'cursor-pointer'}">
+            <input type="checkbox" ${selected ? 'checked' : ''} ${isAdminRow ? 'disabled' : ''} onchange="toggleAdminUserSelect('${u.id}')" class="accent-amber-400 w-4 h-4 shrink-0" />
+            <div class="min-w-0">
+              <div class="text-xs font-bold flex items-center gap-1.5 min-w-0"><span class="truncate">${escapeHtml(u.name)}</span>${isMe ? '<span class="text-[9px] px-1.5 rounded bg-emerald-500/30 text-emerald-200 shrink-0">You</span>' : ''}${isAdminRow ? '<span class="text-[9px] px-1.5 rounded bg-amber-500/30 text-amber-200 shrink-0">Admin</span>' : ''}${u.disabled ? '<span class="text-[9px] px-1.5 rounded bg-rose-500/30 text-rose-200 shrink-0">Disabled</span>' : ''}</div>
+              <div class="text-[11px] text-white/55 truncate">${escapeHtml(u.email)} · ${escapeHtml(u.provider)}</div>
+            </div>
+          </label>
+          <span class="text-[10px] px-2 py-0.5 rounded-full shrink-0 ${isAdminRow || cnt === PLUS_FEATURES.length ? 'bg-emerald-500/30 text-emerald-200' : cnt > 0 ? 'bg-amber-500/30 text-amber-200' : 'bg-white/10 text-white/60'}">${isAdminRow ? 'All' : cnt + '/' + PLUS_FEATURES.length}</span>
         </div>
+        ${isMe ? '' : `<div class="flex flex-wrap gap-1 pl-6">
+          ${act(isAdminRow ? 'Remove admin' : 'Make admin', 'set-role', isAdminRow ? 'user' : 'admin')}
+          ${u.hasPassword ? act('Reset password', 'reset-password') : ''}
+          ${act(u.disabled ? 'Enable' : 'Disable', u.disabled ? 'enable' : 'disable')}
+          ${act('Delete', 'delete')}
+        </div>`}
       </div>`;
-  }).join('');
+  }).join('') || '<p class="text-xs text-white/60">No accounts yet.</p>';
 
-  const selUsers = state.users.filter(u => state.selectedAdminUserIds.includes(u.id));
+  const selUsers = nonAdmins.filter(u => state.selectedAdminUserIds.includes(u.id));
   document.getElementById('admin-selection-summary').textContent = selUsers.length
-    ? `Selected (${selUsers.length}): ${selUsers.map(u => u.name).join(', ')}` : 'Select 1 or more users on the left';
+    ? `Selected (${selUsers.length}): ${selUsers.map(u => u.name).join(', ')}` : 'Select 1 or more users first';
 
   document.getElementById('admin-features-grid').innerHTML = PLUS_FEATURES.map(f => {
     const allHave = selUsers.length > 0 && selUsers.every(u => u.plusFeatures && u.plusFeatures[f.key]);
@@ -2264,8 +2320,8 @@ function renderAdminModal() {
       </button>`;
   }).join('');
 
-  document.getElementById('admin-audit-log').innerHTML = state.auditLog.slice(0, 12).map(a =>
-    `<div><span class="text-white/40">[${a.ts}]</span> ${a.msg}</div>`
+  document.getElementById('admin-audit-log').innerHTML = state.auditLog.slice(0, 20).map(a =>
+    `<div><span class="text-white/40">[${escapeHtml(a.ts)}]</span> ${escapeHtml(a.msg)}</div>`
   ).join('');
 
   // 2. Sound Sources List
@@ -2285,7 +2341,7 @@ function renderAdminSoundsList() {
       <div class="p-3 rounded-2xl bg-white/5 border border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="w-40 font-semibold truncate">${s.name} ${ov ? `<span class="text-[10px] text-emerald-300">(${ov.type === 'yt' ? 'YT' : ov.fileName || 'File'})</span>` : '<span class="text-[10px] text-white/45">(Synth)</span>'}</div>
         <div class="flex flex-1 min-w-[240px] items-center gap-1.5">
-          <input id="adm-yt-${safeId}" type="text" value="${ov && ov.ytUrl ? ov.ytUrl : ''}" placeholder="YouTube video link for this sound..." class="flex-1 bg-white/10 border border-white/15 rounded-lg px-2.5 py-1 text-white" />
+          <input id="adm-yt-${safeId}" type="text" value="${ov && ov.ytUrl ? ov.ytUrl : ''}" placeholder="YouTube video link for this sound..." class="flex-1 min-w-0 bg-white/10 border border-white/15 rounded-lg px-2.5 py-1 text-white" />
           <button onclick="adminSetSoundYT('${s.name.replace(/'/g, "\\'")}', '${safeId}')" class="px-2.5 py-1 rounded-lg bg-violet-500 hover:bg-violet-400 font-semibold cursor-pointer">Set YT</button>
           <label class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 cursor-pointer">
             Upload
@@ -2343,7 +2399,7 @@ function renderAdminThemesList() {
           ${state.themeOverrides[t.id] ? `<button onclick="adminResetTheme('${t.id}')" class="px-2 py-1 rounded-lg bg-rose-500/30 text-[11px] cursor-pointer">Reset</button>` : ''}
         </div>
         <div class="flex gap-1.5">
-          <input id="adm-thm-url-${t.id}" type="text" placeholder="Pinterest / image URL..." class="flex-1 bg-white/10 border border-white/15 rounded-lg px-2 py-1 text-white text-[11px]" />
+          <input id="adm-thm-url-${t.id}" type="text" placeholder="Pinterest / image URL..." class="flex-1 min-w-0 bg-white/10 border border-white/15 rounded-lg px-2 py-1 text-white text-[11px]" />
           <button onclick="adminSetThemeUrl('${t.id}')" class="px-2.5 py-1 rounded-lg bg-violet-500 hover:bg-violet-400 font-semibold text-[11px] cursor-pointer">Apply</button>
           <label class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] cursor-pointer">
             Upload
@@ -2390,20 +2446,62 @@ window.toggleAdminUserSelect = uid => {
   renderAdminModal();
 };
 
-window.toggleAdminFeature = key => {
-  const selUsers = state.users.filter(u => state.selectedAdminUserIds.includes(u.id));
-  if (!selUsers.length) return;
-  const nextVal = !selUsers.every(u => u.plusFeatures && u.plusFeatures[key]);
-  selUsers.forEach(u => {
-    u.plusFeatures = u.plusFeatures || {};
-    if (nextVal) u.plusFeatures[key] = true; else delete u.plusFeatures[key];
-  });
-  const feat = PLUS_FEATURES.find(f => f.key === key);
-  state.auditLog.unshift({
-    ts: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-    msg: `Admin ${nextVal ? 'granted' : 'revoked'} "${feat.name}" for ${selUsers.map(u => u.name).join(', ')}`
-  });
-  saveState(); renderAdminModal(); renderModeAndChrome(); renderTasks(); renderSoundscapes(); renderSettingsModal();
+async function refreshAdmin() {
+  const [u, a] = await Promise.all([api('GET', '/api/admin/users'), api('GET', '/api/admin/audit')]);
+  if (u.ok) adminUsers = u.data.users;
+  if (a.ok) state.auditLog = a.data.audit.map(x => ({ ts: new Date(x.ts).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }), msg: x.msg }));
+}
+
+async function adminChangeFeatures(grant, revoke) {
+  const ids = state.selectedAdminUserIds.filter(id => adminUsers.some(u => u.id === id && u.role !== 'admin'));
+  if (!ids.length) return false;
+  const r = await api('POST', '/api/admin/entitlements', { userIds: ids, grant, revoke });
+  if (!r.ok) { showToast(r.data.error || 'Could not update features'); return false; }
+  r.data.users.forEach(nu => { const i = adminUsers.findIndex(x => x.id === nu.id); if (i >= 0) adminUsers[i] = nu; });
+  await refreshAdmin();
+  renderAdminModal();
+  return true;
+}
+
+window.toggleAdminFeature = async key => {
+  const sel = adminUsers.filter(u => state.selectedAdminUserIds.includes(u.id) && u.role !== 'admin');
+  if (!sel.length) return;
+  const turnOn = !sel.every(u => u.plusFeatures && u.plusFeatures[key]);
+  await adminChangeFeatures(turnOn ? [key] : [], turnOn ? [] : [key]);
+};
+
+function showTempPassword(email, pw) {
+  const box = document.getElementById('admin-temp-pass-box');
+  box.classList.remove('hidden');
+  box.innerHTML = '';
+  const t = document.createElement('div');
+  t.textContent = `Temporary password for ${email} — shown only once, send it to them privately:`;
+  const code = document.createElement('code');
+  code.className = 'block mt-1 px-2 py-1 rounded bg-black/40 text-emerald-200 select-all break-all';
+  code.textContent = pw;
+  const copy = document.createElement('button');
+  copy.className = 'mt-1.5 px-2 py-1 rounded bg-white/15 hover:bg-white/25 cursor-pointer';
+  copy.textContent = 'Copy';
+  copy.onclick = () => { try { navigator.clipboard.writeText(pw); showToast('Copied'); } catch (e) {} };
+  box.append(t, code, copy);
+}
+
+window.adminUserAction = async (id, action, role) => {
+  const u = adminUsers.find(x => x.id === id);
+  if (!u) return;
+  const ask = {
+    delete: `Permanently delete ${u.email}? This cannot be undone.`,
+    disable: `Disable ${u.email}? They will be signed out and unable to sign in.`,
+    'reset-password': `Create a new temporary password for ${u.email}? They will be signed out everywhere.`,
+    'set-role': role === 'admin' ? `Make ${u.email} an admin? Admins can change everyone's features and accounts.` : `Remove admin rights from ${u.email}?`
+  }[action];
+  if (ask && !confirm(ask)) return;
+  const r = await api('POST', '/api/admin/users/action', { userId: id, action, role });
+  if (!r.ok) { showToast(r.data.error || 'Action failed'); return; }
+  if (r.data.tempPassword) showTempPassword(u.email, r.data.tempPassword);
+  await refreshAdmin();
+  state.selectedAdminUserIds = state.selectedAdminUserIds.filter(x => adminUsers.some(a => a.id === x && a.role !== 'admin'));
+  renderAdminModal();
 };
 
 // ==================== INIT & EVENT WIRING ====================
@@ -2429,6 +2527,7 @@ async function init() {
   document.getElementById('btn-open-admin').addEventListener('click', () => {
     if (getActiveUser().role !== 'admin') { showToast('Admin sign-in required'); return; }
     renderAdminModal(); openModal('modal-admin');
+    refreshAdmin().then(renderAdminModal);
   });
 
   // Auth Modal wiring (Email/Password + Google)
@@ -2436,91 +2535,46 @@ async function init() {
   const setAuthMode = m => {
     authMode = m;
     document.getElementById('auth-name').classList.toggle('hidden', m === 'signin');
+    document.getElementById('auth-password').autocomplete = m === 'signin' ? 'current-password' : 'new-password';
+    if (window.__authErr) window.__authErr('');
     document.getElementById('btn-auth-submit').textContent = m === 'signin' ? 'Sign In' : 'Create Account';
     document.getElementById('auth-tab-signin').className = `flex-1 py-1.5 rounded-full cursor-pointer ${m === 'signin' ? 'bg-white text-slate-900' : 'text-white/80'}`;
     document.getElementById('auth-tab-signup').className = `flex-1 py-1.5 rounded-full cursor-pointer ${m === 'signup' ? 'bg-white text-slate-900' : 'text-white/80'}`;
   };
-  document.getElementById('btn-open-auth').addEventListener('click', () => { setAuthMode('signin'); openModal('modal-auth'); });
+  document.getElementById('btn-open-auth').addEventListener('click', () => { setAuthMode('signin'); if (window.__authErr) window.__authErr(''); openModal('modal-auth'); });
   document.getElementById('auth-tab-signin').addEventListener('click', () => setAuthMode('signin'));
   document.getElementById('auth-tab-signup').addEventListener('click', () => setAuthMode('signup'));
 
-  document.getElementById('btn-auth-submit').addEventListener('click', async () => {
+  const authErr = msg => {
+    const el = document.getElementById('auth-error');
+    el.textContent = msg || '';
+    el.classList.toggle('hidden', !msg);
+  };
+  window.__authErr = authErr;
+  const submitAuth = async () => {
+    const btn = document.getElementById('btn-auth-submit');
+    if (btn.disabled) return;
     const name = document.getElementById('auth-name').value.trim();
     const email = document.getElementById('auth-email').value.trim().toLowerCase();
     const pass = document.getElementById('auth-password').value;
-    if (!email || !pass) { showToast('Enter email and password'); return; }
+    authErr('');
+    if (!email || !pass) { authErr('Enter your email and password'); return; }
+    if (authMode === 'signup' && !name) { authErr('Enter your name'); return; }
+    btn.disabled = true;
+    const r = await api('POST', authMode === 'signup' ? '/api/auth/signup' : '/api/auth/login', { name, email, password: pass });
+    btn.disabled = false;
+    if (!r.ok) { authErr(r.data.error || 'Something went wrong. Please try again.'); return; }
+    document.getElementById('auth-password').value = '';
+    closeModal('modal-auth');
+    await applySession(r.data.user);
+    showToast(authMode === 'signup' ? `Welcome, ${r.data.user.name}!` : `Signed in as ${r.data.user.name}${r.data.user.role === 'admin' ? ' (Admin)' : ''}`);
+    promptPasswordChangeIfNeeded();
+  };
+  document.getElementById('btn-auth-submit').addEventListener('click', submitAuth);
+  ['auth-name', 'auth-email', 'auth-password'].forEach(id =>
+    document.getElementById(id).addEventListener('keydown', e => { if (e.key === 'Enter') submitAuth(); }));
+  document.getElementById('btn-acct-change-pw').addEventListener('click', changeMyPassword);
 
-    if (authMode === 'signup') {
-      if (!name) { showToast('Enter your name'); return; }
-      if (state.users.some(u => u.email.toLowerCase() === email)) { showToast('Account already exists — sign in instead'); return; }
-      const newUser = { id: 'u' + Date.now(), name, email, passwordHash: hashPass(pass), role: 'Member', provider: 'email', plusFeatures: {} };
-      state.users.push(newUser);
-      state.userPrefs[newUser.id] = createDefaultUserPrefs(name);
-      state.activeUserId = newUser.id;
-      saveState(); renderModeAndChrome(); renderTasks(); renderSoundscapes(); closeModal('modal-auth');
-      showToast(`Welcome, ${name}!`);
-      return;
-    }
-
-    const found = state.users.find(u => u.email.toLowerCase() === email);
-    if (!found || (found.passwordHash && found.passwordHash !== hashPass(pass))) {
-      showToast('Invalid email or password'); return;
-    }
-    state.activeUserId = found.id;
-    saveState(); renderModeAndChrome(); renderTasks(); renderSoundscapes(); closeModal('modal-auth');
-    showToast(`Signed in as ${found.name}${found.role === 'admin' ? ' (Admin)' : ''}`);
-  });
-
-  function signInGoogleProfile(email, name) {
-    const cleanEmail = email.trim().toLowerCase();
-    if (!cleanEmail) return;
-    let user = state.users.find(u => u.email.toLowerCase() === cleanEmail);
-    if (!user) {
-      const displayName = name || cleanEmail.split('@')[0];
-      user = { id: 'g_' + Date.now(), name: displayName, email: cleanEmail, role: 'Member', provider: 'google', plusFeatures: {} };
-      state.users.push(user);
-      state.userPrefs[user.id] = createDefaultUserPrefs(displayName);
-    }
-    state.activeUserId = user.id;
-    saveState(); renderModeAndChrome(); renderTasks(); renderSoundscapes(); closeModal('modal-auth');
-    showToast(`Signed in with Google as ${user.name}`);
-  }
-
-  document.getElementById('btn-google-fallback').addEventListener('click', () => {
-    document.getElementById('auth-demo-google-box').classList.toggle('hidden');
-  });
-  document.getElementById('btn-google-sim-go').addEventListener('click', () => {
-    const em = document.getElementById('google-sim-email').value.trim();
-    if (!em) { showToast('Enter a Gmail / Google email'); return; }
-    signInGoogleProfile(em);
-  });
-
-  // Load real Google Identity Services if GOOGLE_CLIENT_ID is provided by backend
-  if (window.location.protocol.startsWith('http') && !window.location.hostname.includes('googleusercontent')) {
-    fetch('/api/auth/config').then(r => r.json()).then(cfg => {
-      if (cfg && cfg.googleClientId) {
-        const gs = document.createElement('script');
-        gs.src = 'https://accounts.google.com/gsi/client';
-        gs.async = true;
-        gs.onload = () => {
-          if (window.google && google.accounts && google.accounts.id) {
-            google.accounts.id.initialize({
-              client_id: cfg.googleClientId,
-              callback: resp => {
-                try {
-                  const payload = JSON.parse(atob(resp.credential.split('.')[1]));
-                  signInGoogleProfile(payload.email, payload.name);
-                } catch (e) {}
-              }
-            });
-            google.accounts.id.renderButton(document.getElementById('g_id_signin_btn'), { theme: 'filled_black', size: 'large', width: 320 });
-            document.getElementById('btn-google-fallback').classList.add('hidden');
-          }
-        };
-        document.head.appendChild(gs);
-      }
-    }).catch(() => {});
-  }
   document.getElementById('btn-user-pill').addEventListener('click', () => { openModal('modal-settings'); document.querySelector('[data-stab="account"]').click(); });
   document.getElementById('quote-widget').addEventListener('click', () => renderQuote());
 
@@ -2545,7 +2599,10 @@ async function init() {
     document.getElementById('notepad-textarea').value = getPrefs().notepad || '';
     updateNotepadCounts(); openModal('modal-notepad');
   });
-  document.getElementById('btn-notepad-open-admin').addEventListener('click', () => { closeModal('modal-notepad'); renderAdminModal(); openModal('modal-admin'); });
+  document.getElementById('btn-notepad-open-admin').addEventListener('click', () => {
+    if (getActiveUser().role !== 'admin') { showToast('Ask your admin to enable Notepad for your account'); return; }
+    closeModal('modal-notepad'); renderAdminModal(); openModal('modal-admin'); refreshAdmin().then(renderAdminModal);
+  });
 
   document.getElementById('btn-open-settings').addEventListener('click', () => { renderSettingsModal(); openModal('modal-settings'); });
   document.getElementById('btn-streak-pill').addEventListener('click', () => { renderSettingsModal(); openModal('modal-settings'); document.querySelector('[data-stab="stats"]').click(); });
@@ -2772,36 +2829,30 @@ async function init() {
   });
 
   document.getElementById('btn-admin-select-all').addEventListener('click', () => {
-    state.selectedAdminUserIds = state.selectedAdminUserIds.length === state.users.length ? [] : state.users.map(u => u.id);
+    const ids = adminUsers.filter(u => u.role !== 'admin').map(u => u.id);
+    state.selectedAdminUserIds = state.selectedAdminUserIds.length === ids.length ? [] : ids;
     renderAdminModal();
   });
-  document.getElementById('btn-admin-grant-all').addEventListener('click', () => {
-    const sel = state.users.filter(u => state.selectedAdminUserIds.includes(u.id));
-    if (!sel.length) return;
-    sel.forEach(u => { u.plusFeatures = Object.fromEntries(PLUS_FEATURES.map(f => [f.key, true])); });
-    state.auditLog.unshift({ ts: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), msg: `Admin granted FULL PLUS to ${sel.map(u => u.name).join(', ')}` });
-    saveState(); renderAdminModal(); renderModeAndChrome(); renderTasks(); renderSoundscapes(); renderSettingsModal();
-    showToast(`Granted Full Plus to ${sel.length} user(s)`);
+  document.getElementById('btn-admin-grant-all').addEventListener('click', async () => {
+    if (!state.selectedAdminUserIds.length) return;
+    if (await adminChangeFeatures(PLUS_FEATURES.map(f => f.key), [])) showToast('Granted Full Plus');
   });
-  document.getElementById('btn-admin-revoke-all').addEventListener('click', () => {
-    const sel = state.users.filter(u => state.selectedAdminUserIds.includes(u.id));
-    if (!sel.length) return;
-    sel.forEach(u => { u.plusFeatures = {}; });
-    state.auditLog.unshift({ ts: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), msg: `Admin revoked ALL Plus from ${sel.map(u => u.name).join(', ')}` });
-    saveState(); renderAdminModal(); renderModeAndChrome(); renderTasks(); renderSoundscapes(); renderSettingsModal();
-    showToast(`Revoked Plus from ${sel.length} user(s)`);
+  document.getElementById('btn-admin-revoke-all').addEventListener('click', async () => {
+    if (!state.selectedAdminUserIds.length) return;
+    if (await adminChangeFeatures([], PLUS_FEATURES.map(f => f.key))) showToast('Revoked all Plus features');
   });
-  document.getElementById('btn-admin-add-user').addEventListener('click', () => {
+  document.getElementById('btn-admin-add-user').addEventListener('click', async () => {
     const name = document.getElementById('admin-new-user-name').value.trim();
     const email = document.getElementById('admin-new-user-email').value.trim();
-    if (!name || !email) return;
-    const id = 'u' + Date.now();
-    state.users.push({ id, name, email, role: 'Member', plusFeatures: {} });
-    state.userPrefs[id] = createDefaultUserPrefs(name);
-    state.selectedAdminUserIds = [id];
+    if (!name || !email) { showToast('Enter a name and an email'); return; }
+    const r = await api('POST', '/api/admin/users', { name, email });
+    if (!r.ok) { showToast(r.data.error || 'Could not create the user'); return; }
     document.getElementById('admin-new-user-name').value = '';
     document.getElementById('admin-new-user-email').value = '';
-    saveState(); renderAdminModal(); showToast(`Added user ${name}`);
+    await refreshAdmin();
+    state.selectedAdminUserIds = [r.data.user.id];
+    renderAdminModal();
+    showTempPassword(r.data.user.email, r.data.tempPassword);
   });
 
   let clearIdleTimer = null;
@@ -2832,50 +2883,203 @@ async function init() {
   resetTimer('focus');
   renderModeAndChrome();
   setInterval(renderClock, 1000);
+  bootAuth();
 }
 
 window.addEventListener('DOMContentLoaded', init);
 </script>
 
 <script>
-(function() {
-  fetch('/api/media').then(r => r.json()).then(d => {
-    if (d && d.media && typeof MediaStore !== 'undefined') {
-      Object.entries(d.media).forEach(([k, v]) => { MediaStore.cache[k] = v; });
-      if (typeof applyTheme === 'function') applyTheme();
-    }
-  }).catch(() => {});
+// ==================== ACCOUNTS: session, Google, sync ====================
+function refreshAllUI() {
+  const safe = fn => { try { fn(); } catch (e) { console.error(e); } };
+  safe(renderModeAndChrome); safe(renderTasks); safe(renderSoundscapes); safe(renderMusicTabs); safe(renderSettingsModal);
+}
 
-  fetch('/api/state').then(r => r.json()).then(d => {
-    if (d && d.initialized && d.state) {
-      localStorage.setItem('flocus_clone_state_v2', JSON.stringify(d.state));
-      if (typeof loadState === 'function') { loadState(); renderModeAndChrome(); }
-    } else if (typeof state !== 'undefined') {
-      fetch('/api/state', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(state) });
-    }
-  }).catch(() => {});
-
-  if (typeof MediaStore !== 'undefined') {
-    const _put = MediaStore.put.bind(MediaStore);
-    MediaStore.put = function(k, v) {
-      _put(k, v);
-      fetch('/api/media', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ key: k, data: v }) }).catch(() => {});
-    };
-    const _del = MediaStore.del.bind(MediaStore);
-    MediaStore.del = function(k) {
-      _del(k);
-      fetch('/api/media?key=' + encodeURIComponent(k), { method: 'DELETE' }).catch(() => {});
-    };
+function renderAccountTab() {
+  const u = getActiveUser();
+  const box = document.getElementById('account-users-list');
+  const pwCard = document.getElementById('account-password-card');
+  if (u.role === 'guest') {
+    box.innerHTML = `<p class="text-white/70">You're using Flocus as a guest, so your settings stay on this device and only the free features are available.</p>
+      <button id="btn-account-signin" class="px-4 py-2 rounded-xl bg-violet-500 hover:bg-violet-400 font-semibold cursor-pointer">Sign in or create an account</button>`;
+    document.getElementById('btn-account-signin').onclick = () => { closeModal('modal-settings'); document.getElementById('btn-open-auth').click(); };
+    pwCard.classList.add('hidden');
+    return;
   }
+  const cnt = countUserPlus(u);
+  const plan = u.role === 'admin' ? 'Admin · all features' : cnt === PLUS_FEATURES.length ? 'Full Plus' : cnt > 0 ? `Custom Plus (${cnt}/${PLUS_FEATURES.length})` : 'Free plan';
+  const via = u.provider === 'google' ? 'Google' : u.provider === 'google+email' ? 'Google or email' : 'email & password';
+  box.innerHTML = `
+    <div class="p-3 rounded-xl border bg-violet-500/20 border-violet-400 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div class="font-bold truncate">${escapeHtml(u.name)} <span class="text-white/50 font-normal">(${escapeHtml(u.email)})</span></div>
+        <div class="text-[11px] text-white/60">${escapeHtml(plan)} · signs in with ${escapeHtml(via)}</div>
+      </div>
+      <button onclick="signOut()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 cursor-pointer shrink-0">Sign out</button>
+    </div>
+    <p class="text-[11px] text-white/55">Which features you have is decided by your workspace admin.</p>`;
+  pwCard.classList.remove('hidden');
+  document.getElementById('acct-current-pw').classList.toggle('hidden', !u.hasPassword);
+  document.getElementById('account-pw-banner').classList.toggle('hidden', !u.mustChangePassword);
+}
 
-  const _setItem = localStorage.setItem.bind(localStorage);
-  localStorage.setItem = function(k, v) {
-    _setItem(k, v);
-    if (k === 'flocus_clone_state_v2') {
-      fetch('/api/state', { method: 'POST', headers: {'Content-Type':'application/json'}, body: v }).catch(() => {});
+function promptPasswordChangeIfNeeded() {
+  if (!getActiveUser().mustChangePassword) return;
+  renderSettingsModal(); openModal('modal-settings');
+  const t = document.querySelector('[data-stab="account"]'); if (t) t.click();
+  showToast('Please choose a new password');
+}
+
+async function changeMyPassword() {
+  const cur = document.getElementById('acct-current-pw'), nw = document.getElementById('acct-new-pw');
+  const r = await api('POST', '/api/auth/change-password', { currentPassword: cur.value, newPassword: nw.value });
+  if (!r.ok) { showToast(r.data.error || 'Could not change password'); return; }
+  cur.value = ''; nw.value = '';
+  state.users = [r.data.user];
+  renderSettingsModal();
+  showToast('Password updated');
+}
+
+// Adopt (or drop) a signed-in identity: loads that person's saved data and, for admins, the user table.
+async function applySession(user, opts = {}) {
+  const prevId = getActiveUser().id;
+  setCurrentUser(user);
+  adminUsers = [];
+  lastPrefsJson = '';
+  if (user) {
+    const r = await api('GET', '/api/me/data');
+    if (r.ok && r.data.data) {
+      state.userPrefs[user.id] = mergeDeep(createDefaultUserPrefs(user.name), r.data.data);
+      lastPrefsJson = JSON.stringify(state.userPrefs[user.id]);
+    } else if (r.ok) {
+      // first sign-in: carry over what they had set up as a guest
+      const g = state.userPrefs.guest;
+      state.userPrefs[user.id] = g ? JSON.parse(JSON.stringify(g)) : createDefaultUserPrefs(user.name);
+      if (!g || g.displayName === 'Guest') state.userPrefs[user.id].displayName = user.name;
+      saveState();
+    }
+    if (user.role === 'admin') await refreshAdmin();
+  }
+  persistLocal();
+  if (prevId !== getActiveUser().id) { try { resetTimer(); } catch (e) {} }
+  refreshAllUI();
+}
+
+async function sessionLost() {
+  const uid = getActiveUser().id;
+  delete state.userPrefs[uid];
+  await applySession(null);
+  showToast('You were signed out — please sign in again');
+}
+
+window.signOut = async () => {
+  await syncToServer();
+  await api('POST', '/api/auth/logout');
+  const uid = getActiveUser().id;
+  delete state.userPrefs[uid];        // don't leave their data behind on a shared device
+  await applySession(null);
+  closeModal('modal-settings'); closeModal('modal-admin');
+  showToast('Signed out');
+};
+
+function applyGlobalConfig(cfg, user) {
+  if (cfg.initialized) {
+    state.soundOverrides = cfg.soundOverrides || {};
+    state.themeOverrides = cfg.themeOverrides || {};
+    state.customTrayThemes = cfg.customTrayThemes || [];
+    lastConfigJson = JSON.stringify({ soundOverrides: state.soundOverrides, themeOverrides: state.themeOverrides, customTrayThemes: state.customTrayThemes });
+  } else if (!user || user.role !== 'admin') {
+    state.soundOverrides = {}; state.themeOverrides = {}; state.customTrayThemes = []; // nothing published by an admin yet
+  } // else: an admin keeps what they have locally and it is published on the next save
+  persistLocal();
+}
+
+function initGoogleButton() {
+  if (!authCfg.googleClientId) return;
+  document.getElementById('google-section').classList.remove('hidden');
+  const gs = document.createElement('script');
+  gs.src = 'https://accounts.google.com/gsi/client';
+  gs.async = true;
+  gs.onload = () => {
+    if (!(window.google && google.accounts && google.accounts.id)) return;
+    google.accounts.id.initialize({
+      client_id: authCfg.googleClientId,
+      callback: async resp => {
+        const r = await api('POST', '/api/auth/google', { credential: resp.credential });
+        if (!r.ok) { if (window.__authErr) window.__authErr(r.data.error || 'Google sign-in failed'); showToast(r.data.error || 'Google sign-in failed'); return; }
+        closeModal('modal-auth');
+        await applySession(r.data.user);
+        showToast(`Signed in with Google as ${r.data.user.name}${r.data.user.role === 'admin' ? ' (Admin)' : ''}`);
+        if (r.data.notice === 'password_removed') setTimeout(() => showToast('Your account is now linked to Google; the old password was removed for security.'), 2600);
+      }
+    });
+    google.accounts.id.renderButton(document.getElementById('g_id_signin_btn'), { theme: 'filled_black', size: 'large', text: 'continue_with', width: Math.min(320, Math.max(200, window.innerWidth - 90)) });
+  };
+  document.head.appendChild(gs);
+}
+
+// Pick up changes an admin makes (new features, disabled account) without a manual reload.
+let watcherStarted = false;
+async function checkSession() {
+  const cur = getActiveUser();
+  if (cur.role === 'guest') return;
+  const r = await api('GET', '/api/auth/me');
+  if (!r.ok) return;
+  if (!r.data.user) { await sessionLost(); return; }
+  const before = JSON.stringify([cur.role, cur.plusFeatures, cur.name]);
+  const u = r.data.user;
+  if (before !== JSON.stringify([u.role, u.plusFeatures, u.name])) {
+    const roleChanged = cur.role !== u.role;
+    state.users = [u];
+    if (roleChanged) adminUsers = [];
+    if (u.role === 'admin' && !adminUsers.length) await refreshAdmin();
+    refreshAllUI();
+    showToast('Your account was updated by an admin');
+  }
+}
+function startSessionWatcher() {
+  if (watcherStarted) return;
+  watcherStarted = true;
+  setInterval(checkSession, 60000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkSession(); });
+}
+
+// Only the admin's own uploads (sounds / theme images) go to the server; a user's personal background stays on their device.
+(function patchMediaStore() {
+  if (typeof MediaStore === 'undefined') return;
+  const isShared = k => /^(snd|thm)_/.test(k);
+  const _put = MediaStore.put.bind(MediaStore);
+  MediaStore.put = function(k, v) {
+    _put(k, v);
+    if (isShared(k) && getActiveUser().role === 'admin') {
+      api('POST', '/api/media', { key: k, data: v }).then(r => { if (!r.ok) showToast('Upload failed: ' + (r.data.error || 'server error')); });
     }
   };
+  const _del = MediaStore.del.bind(MediaStore);
+  MediaStore.del = function(k) {
+    _del(k);
+    if (isShared(k) && getActiveUser().role === 'admin') api('DELETE', '/api/media?key=' + encodeURIComponent(k));
+  };
 })();
+
+async function bootAuth() {
+  if (!/^https?:$/.test(location.protocol)) return; // opened as a plain file: there is no server to sign in to
+  const [cfg, me, pub, media] = await Promise.all([
+    api('GET', '/api/auth/config'), api('GET', '/api/auth/me'), api('GET', '/api/config'), api('GET', '/api/media')
+  ]);
+  if (me.status === 503 || cfg.status === 503) showToast('Server not configured yet — see the README');
+  if (cfg.ok) { authCfg = cfg.data; initGoogleButton(); }
+  if (media.ok && media.data.media) {
+    Object.entries(media.data.media).forEach(([k, v]) => { MediaStore.cache[k] = v; });
+  }
+  const user = me.ok ? me.data.user : null;
+  if (pub.ok) applyGlobalConfig(pub.data, user);
+  await applySession(user);
+  if (user) startSessionWatcher();
+  else { watcherStarted = false; startSessionWatcher(); }
+  promptPasswordChangeIfNeeded();
+}
 </script>
 </body>
 </html>
