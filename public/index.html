@@ -18,10 +18,18 @@
 
     * { box-sizing: border-box; }
     html, body {
-      margin: 0; padding: 0; width: 100%; height: 100%;
+      margin: 0; padding: 0; width: 100%; height: 100dvh; min-height: 100dvh;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       color: #fff; overflow: hidden; user-select: none;
       background: #0d0f17;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .clock-size-small { font-size: clamp(2.4rem, 7vw, 4.25rem); }
+    .clock-size-regular { font-size: clamp(3.25rem, 11vw, 7.5rem); }
+    .clock-size-huge { font-size: clamp(3.75rem, 14vw, 10rem); }
+    @media (max-height: 560px) {
+      .clock-size-regular { font-size: clamp(2.5rem, 9vh, 5rem); }
+      .clock-size-huge { font-size: clamp(3rem, 11vh, 6.2rem); }
     }
 
     /* Background Layer */
@@ -103,7 +111,7 @@
     .font-style-handwritten { font-family: 'Caveat', cursive; font-weight: 600; letter-spacing: 0.02em; }
 
     /* Aesthetic Flip Clock Cards */
-    .flip-group { display: inline-flex; gap: 0.45rem; align-items: center; }
+    .flip-group { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: clamp(0.2rem, 1vw, 0.45rem); align-items: center; max-width: 94vw; }
     .flip-card {
       position: relative;
       background: linear-gradient(180deg, rgba(28, 32, 46, 0.92) 0%, rgba(14, 16, 24, 0.96) 50%, rgba(22, 25, 38, 0.94) 100%);
@@ -120,33 +128,35 @@
       font-size: 0.7em; opacity: 0.75; text-shadow: 0 0 18px rgba(167,139,250,0.5);
     }
 
-    /* True 5x7 LED Pixel Dot Matrix Screen */
+    /* True 5x7 LED Pixel Dot Matrix Screen (Fluid across all screens) */
     .dot-matrix-screen {
-      display: inline-flex; align-items: center; gap: 14px;
-      padding: 20px 28px; border-radius: 24px;
+      display: inline-flex; align-items: center;
+      gap: clamp(6px, 2vw, 16px);
+      padding: clamp(12px, 3vw, 22px) clamp(14px, 4vw, 30px);
+      border-radius: clamp(16px, 3vw, 26px);
+      max-width: 94vw;
       background: rgba(10, 12, 18, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 0 28px rgba(167, 139, 250, 0.12);
     }
     .dot-digit {
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: clamp(2.5px, 0.75vw, 5.5px);
     }
     .dot-colon {
-      display: grid; grid-template-columns: 1fr; gap: 5px; padding: 0 2px;
+      display: grid; grid-template-columns: 1fr;
+      gap: clamp(2.5px, 0.75vw, 5.5px); padding: 0 2px;
     }
     .led-dot {
-      width: 10px; height: 10px; border-radius: 999px;
+      width: clamp(4.5px, 1.5vw, 10.5px);
+      height: clamp(4.5px, 1.5vw, 10.5px);
+      border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
       transition: background 0.15s ease, box-shadow 0.15s ease;
     }
     .led-dot.on {
       background: radial-gradient(circle at 35% 35%, #ffffff 0%, #c4b5fd 55%, #8b5cf6 100%);
       box-shadow: 0 0 8px rgba(167, 139, 250, 0.9), 0 0 16px rgba(139, 92, 246, 0.55);
-    }
-    @media (max-width: 640px) {
-      .dot-matrix-screen { gap: 8px; padding: 14px 16px; }
-      .dot-digit, .dot-colon { gap: 3px; }
-      .led-dot { width: 6px; height: 6px; }
     }
 
     /* Custom Scrollbars */
@@ -169,7 +179,6 @@
 
     input, textarea, select { user-select: text; }
   </style>
-  <link rel="stylesheet" href="/responsive.css" />
 </head>
 <body>
   <!-- Background Layers -->
@@ -184,7 +193,7 @@
   <div id="yt-sound-players"></div>
 
   <!-- Main App Shell -->
-  <div id="app-shell" class="relative z-10 w-full h-full flex flex-col justify-between p-4 sm:p-6">
+  <div id="app-shell" class="relative z-10 w-full h-full flex flex-col justify-between p-3 sm:p-6 gap-2">
 
     <!-- TOP BAR -->
     <header class="ui-chrome flex items-start justify-between gap-3">
@@ -194,13 +203,17 @@
           <span id="header-plus-tag" class="plus-badge hidden">PLUS</span>
         </div>
 
-        <button id="btn-user-pill" class="glass-pill px-3 py-1.5 rounded-full flex items-center gap-2 text-xs font-medium text-white/90 cursor-pointer" title="Switch Active User">
+        <button id="btn-user-pill" class="glass-pill px-3 py-1.5 rounded-full flex items-center gap-2 text-xs font-medium text-white/90 cursor-pointer" title="Account & Sign In">
           <span id="user-avatar-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
           <span id="header-user-name">Alex Rivera</span>
           <span id="header-user-plan" class="text-[10px] px-1.5 py-0.5 rounded-full bg-white/15 text-white/80">Free</span>
         </button>
 
-        <button id="btn-open-admin" class="px-3.5 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-semibold bg-gradient-to-r from-amber-500/90 to-pink-500/90 hover:from-amber-400 hover:to-pink-400 text-white shadow-lg shadow-pink-500/20 border border-white/20 transition cursor-pointer">
+        <button id="btn-open-auth" class="glass-pill px-3 py-1.5 rounded-full text-xs font-semibold text-white/90 hover:text-white cursor-pointer">
+          Sign In
+        </button>
+
+        <button id="btn-open-admin" class="hidden px-3.5 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-semibold bg-gradient-to-r from-amber-500/90 to-pink-500/90 hover:from-amber-400 hover:to-pink-400 text-white shadow-lg shadow-pink-500/20 border border-white/20 transition cursor-pointer">
           <span>🛡️</span>
           <span>Admin Panel</span>
         </button>
@@ -231,7 +244,7 @@
       <section id="view-focus" class="hidden flex-col items-center justify-center max-w-3xl w-full">
         <div class="mb-4 flex items-center justify-center gap-2">
           <input id="focus-prompt-input" type="text" value="What do you want to focus on?"
-            class="bg-transparent text-center text-base sm:text-xl font-medium text-white/90 placeholder-white/50 border-b border-transparent hover:border-white/30 focus:border-violet-400 focus:outline-none px-3 py-1 transition w-72 sm:w-96" />
+            class="bg-transparent text-center text-sm sm:text-xl font-medium text-white/90 placeholder-white/50 border-b border-transparent hover:border-white/30 focus:border-violet-400 focus:outline-none px-3 py-1 transition w-full max-w-xs sm:max-w-md" />
         </div>
 
         <div id="timer-segments" class="flex flex-wrap items-center justify-center gap-2 mb-4"></div>
@@ -241,7 +254,7 @@
         <div id="focus-timer-display-wrap" class="my-2 flex flex-col items-center justify-center">
           <div id="focus-timer-text" class="text-6xl sm:text-8xl md:text-9xl text-white drop-shadow-lg leading-none">25:00</div>
           <div id="focus-timer-svg-wrap" class="hidden mt-2 relative flex items-center justify-center"></div>
-          <div id="focus-timer-bar-wrap" class="hidden w-72 sm:w-[26rem] space-y-1.5 mt-4">
+          <div id="focus-timer-bar-wrap" class="hidden w-full max-w-[18rem] sm:max-w-[26rem] space-y-1.5 mt-4">
             <div class="h-3 bg-white/15 rounded-full overflow-hidden border border-white/15 p-0.5">
               <div id="focus-timer-bar-fill" class="h-full rounded-full bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400 shadow-[0_0_16px_rgba(167,139,250,0.8)] transition-all duration-300" style="width: 100%"></div>
             </div>
@@ -787,6 +800,50 @@
     </div>
   </div>
 
+  <!-- 6. AUTH MODAL (SIGN IN / SIGN UP / GOOGLE) -->
+  <div id="modal-auth" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-md">
+    <div class="glass rounded-3xl w-full max-w-md p-6 space-y-5 border border-white/15">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-extrabold">Sign in to Flocus</h2>
+          <p class="text-xs text-white/65">Sign in with Email & Password or Google to sync your Plus access</p>
+        </div>
+        <button data-close="modal-auth" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <div class="flex bg-white/10 p-1 rounded-full text-xs font-semibold">
+        <button id="auth-tab-signin" class="flex-1 py-1.5 rounded-full bg-white text-slate-900 cursor-pointer">Sign In</button>
+        <button id="auth-tab-signup" class="flex-1 py-1.5 rounded-full text-white/80 cursor-pointer">Create Account</button>
+      </div>
+
+      <div id="auth-form-fields" class="space-y-3 text-xs">
+        <input id="auth-name" type="text" placeholder="Full Name" class="hidden w-full bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5 text-white placeholder-white/45" />
+        <input id="auth-email" type="email" placeholder="Email address" class="w-full bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5 text-white placeholder-white/45" />
+        <input id="auth-password" type="password" placeholder="Password" class="w-full bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5 text-white placeholder-white/45" />
+        <button id="btn-auth-submit" class="w-full py-2.5 rounded-xl bg-violet-500 hover:bg-violet-400 font-bold text-sm text-white cursor-pointer">Sign In</button>
+      </div>
+
+      <div class="flex items-center gap-3 text-[11px] text-white/45">
+        <div class="flex-1 h-px bg-white/15"></div><span>OR</span><div class="flex-1 h-px bg-white/15"></div>
+      </div>
+
+      <div id="google-signin-wrap" class="space-y-2">
+        <div id="g_id_signin_btn" class="flex justify-center"></div>
+        <button id="btn-google-fallback" class="w-full py-2.5 rounded-xl bg-white text-slate-900 hover:bg-white/90 font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer">
+          <span>G</span><span>Continue with Google</span>
+        </button>
+      </div>
+
+      <div id="auth-demo-google-box" class="hidden p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2 text-xs">
+        <div class="text-white/75 font-semibold">Select a Google Account (Local / No OAuth Client ID):</div>
+        <div class="flex gap-2">
+          <input id="google-sim-email" type="email" placeholder="yourname@gmail.com" class="flex-1 bg-white/10 border border-white/15 rounded-lg px-2.5 py-1.5 text-white" />
+          <button id="btn-google-sim-go" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-semibold cursor-pointer">Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST NOTIFICATION -->
   <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 glass px-4 py-2.5 rounded-full text-xs font-medium text-white shadow-2xl"></div>
 
@@ -970,12 +1027,22 @@ const LED_FONT = {
 // ==================== STATE ====================
 const STORAGE_KEY = 'flocus_clone_state_v2';
 
+function hashPass(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return 'h_' + (h >>> 0).toString(16);
+}
+
 function createDefaultUsers() {
   return [
-    { id: 'u1', name: 'Alex Rivera', email: 'alex@studio.io', role: 'Member', plusFeatures: {} },
-    { id: 'u2', name: 'Maya Lin', email: 'maya@uni.edu', role: 'Student', plusFeatures: { plus_tasks: true, plus_themes: true, plus_sounds: true } },
-    { id: 'u3', name: 'Samira Patel', email: 'samira@design.co', role: 'Designer', plusFeatures: Object.fromEntries(PLUS_FEATURES.map(f => [f.key, true])) },
-    { id: 'u4', name: 'Jordan Kim', email: 'jordan@dev.org', role: 'Engineer', plusFeatures: {} }
+    { id: 'admin1', name: 'Flocus Admin', email: 'admin@flocus.app', passwordHash: hashPass('FlocusAdmin@2026'), role: 'admin', provider: 'email', plusFeatures: Object.fromEntries(PLUS_FEATURES.map(f => [f.key, true])) },
+    { id: 'u1', name: 'Alex Rivera', email: 'alex@studio.io', passwordHash: hashPass('Focus@123'), role: 'Member', provider: 'email', plusFeatures: {} },
+    { id: 'u2', name: 'Maya Lin', email: 'maya@uni.edu', passwordHash: hashPass('Focus@123'), role: 'Student', provider: 'email', plusFeatures: { plus_tasks: true, plus_themes: true, plus_sounds: true } },
+    { id: 'u3', name: 'Samira Patel', email: 'samira@design.co', passwordHash: hashPass('Focus@123'), role: 'Designer', provider: 'email', plusFeatures: Object.fromEntries(PLUS_FEATURES.map(f => [f.key, true])) },
+    { id: 'u4', name: 'Jordan Kim', email: 'jordan@dev.org', passwordHash: hashPass('Focus@123'), role: 'Engineer', provider: 'email', plusFeatures: {} }
   ];
 }
 
@@ -1555,7 +1622,7 @@ function renderClock() {
   const hStr = String(h).padStart(2, '0');
 
   const clockEl = document.getElementById('home-clock');
-  const sizeCls = p.clock.size === 'small' ? 'text-5xl sm:text-6xl' : p.clock.size === 'huge' ? 'text-7xl sm:text-[10rem]' : 'text-6xl sm:text-8xl md:text-9xl';
+  const sizeCls = p.clock.size === 'small' ? 'clock-size-small' : p.clock.size === 'huge' ? 'clock-size-huge' : 'clock-size-regular';
   const fontCls = `font-style-${hasPlus('plus_clock') ? p.clock.fontStyle : (p.clock.fontStyle === 'default-light' ? 'default-light' : 'default-bold')}`;
   clockEl.className = `${sizeCls} ${fontCls} text-white drop-shadow-lg leading-none`;
 
@@ -1596,7 +1663,7 @@ function renderFocusTimer() {
   const barPct = document.getElementById('focus-timer-bar-pct');
 
   const style = hasPlus('plus_timer') ? p.timer.style : 'default';
-  const sizeCls = p.clock.size === 'small' ? 'text-5xl sm:text-6xl' : p.clock.size === 'huge' ? 'text-7xl sm:text-[9.5rem]' : 'text-6xl sm:text-8xl md:text-9xl';
+  const sizeCls = p.clock.size === 'small' ? 'clock-size-small' : p.clock.size === 'huge' ? 'clock-size-huge' : 'clock-size-regular';
   const fontCls = `font-style-${hasPlus('plus_clock') ? p.clock.fontStyle : (p.clock.fontStyle === 'default-light' ? 'default-light' : 'default-bold')}`;
 
   svgWrap.classList.add('hidden');
@@ -1616,7 +1683,7 @@ function renderFocusTimer() {
     svgWrap.classList.remove('hidden');
     if (style === 'gauge') {
       svgWrap.innerHTML = `
-        <div class="relative w-52 h-52 flex items-center justify-center">
+        <div class="relative w-40 h-40 sm:w-52 sm:h-52 flex items-center justify-center">
           <svg class="w-full h-full" viewBox="0 0 200 200">
             <defs><linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#f472b6"/></linearGradient></defs>
             <circle cx="100" cy="100" r="${r}" stroke="rgba(255,255,255,0.12)" stroke-width="12" fill="rgba(10,12,18,0.45)"/>
@@ -1627,7 +1694,7 @@ function renderFocusTimer() {
     } else {
       const pr = 42, pc = 2 * Math.PI * pr;
       svgWrap.innerHTML = `
-        <div class="relative w-48 h-48 flex items-center justify-center">
+        <div class="relative w-36 h-36 sm:w-48 sm:h-48 flex items-center justify-center">
           <svg class="w-full h-full drop-shadow-2xl" viewBox="0 0 200 200">
             <circle cx="100" cy="100" r="84" fill="rgba(15,17,23,0.6)" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>
             <circle cx="100" cy="100" r="${pr}" stroke="rgba(167,139,250,0.45)" stroke-width="84" fill="none" stroke-dasharray="${pc}" stroke-dashoffset="${pc * (1 - pct)}" transform="rotate(-90 100 100)"/>
@@ -1688,6 +1755,9 @@ function renderModeAndChrome() {
   const plusCount = countUserPlus(u);
 
   document.getElementById('header-user-name').textContent = u.name;
+  const isAdmin = u.role === 'admin';
+  document.getElementById('btn-open-admin').classList.toggle('hidden', !isAdmin);
+  document.getElementById('btn-open-admin').classList.toggle('flex', isAdmin);
   const planEl = document.getElementById('header-user-plan');
   const hPlusTag = document.getElementById('header-plus-tag');
   if (plusCount === PLUS_FEATURES.length) {
@@ -1892,7 +1962,6 @@ function playYtQueueTrack(idx) {
     playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1 },
     events: {
       onStateChange: e => {
-        if (e.data === YT.PlayerState.PLAYING) ytMusicSkipCount = 0;
         if (e.data === YT.PlayerState.ENDED) playYtQueueTrack(ytPlaylistIdx + 1);
       },
       onError: () => {
@@ -1934,16 +2003,13 @@ async function playPlaylistEmbed(name, embedUrl, provider, meta) {
 
     // Try resolving individual video IDs from backend (/api/yt-playlist) when deployed on Vercel/Node
     let resolvedIds = [];
-    let lookupMessage = '';
     if (window.location.protocol.startsWith('http') && !window.location.hostname.includes('googleusercontent')) {
       try {
         const res = await fetch(`/api/yt-playlist?list=${encodeURIComponent(meta.ytListId)}`);
         const data = await res.json();
         if (data && Array.isArray(data.videoIds) && data.videoIds.length) resolvedIds = data.videoIds;
-        else if (data && data.message) lookupMessage = data.message;
       } catch (e) {}
     }
-    if (!resolvedIds.length && lookupMessage) showToast(lookupMessage);
 
     const mountPl = () => {
       if (ytMusicPlayer && typeof ytMusicPlayer.destroy === 'function') {
@@ -2360,7 +2426,101 @@ async function init() {
   } catch (e) {}
 
   document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', () => closeModal(btn.dataset.close)));
-  document.getElementById('btn-open-admin').addEventListener('click', () => { renderAdminModal(); openModal('modal-admin'); });
+  document.getElementById('btn-open-admin').addEventListener('click', () => {
+    if (getActiveUser().role !== 'admin') { showToast('Admin sign-in required'); return; }
+    renderAdminModal(); openModal('modal-admin');
+  });
+
+  // Auth Modal wiring (Email/Password + Google)
+  let authMode = 'signin';
+  const setAuthMode = m => {
+    authMode = m;
+    document.getElementById('auth-name').classList.toggle('hidden', m === 'signin');
+    document.getElementById('btn-auth-submit').textContent = m === 'signin' ? 'Sign In' : 'Create Account';
+    document.getElementById('auth-tab-signin').className = `flex-1 py-1.5 rounded-full cursor-pointer ${m === 'signin' ? 'bg-white text-slate-900' : 'text-white/80'}`;
+    document.getElementById('auth-tab-signup').className = `flex-1 py-1.5 rounded-full cursor-pointer ${m === 'signup' ? 'bg-white text-slate-900' : 'text-white/80'}`;
+  };
+  document.getElementById('btn-open-auth').addEventListener('click', () => { setAuthMode('signin'); openModal('modal-auth'); });
+  document.getElementById('auth-tab-signin').addEventListener('click', () => setAuthMode('signin'));
+  document.getElementById('auth-tab-signup').addEventListener('click', () => setAuthMode('signup'));
+
+  document.getElementById('btn-auth-submit').addEventListener('click', async () => {
+    const name = document.getElementById('auth-name').value.trim();
+    const email = document.getElementById('auth-email').value.trim().toLowerCase();
+    const pass = document.getElementById('auth-password').value;
+    if (!email || !pass) { showToast('Enter email and password'); return; }
+
+    if (authMode === 'signup') {
+      if (!name) { showToast('Enter your name'); return; }
+      if (state.users.some(u => u.email.toLowerCase() === email)) { showToast('Account already exists — sign in instead'); return; }
+      const newUser = { id: 'u' + Date.now(), name, email, passwordHash: hashPass(pass), role: 'Member', provider: 'email', plusFeatures: {} };
+      state.users.push(newUser);
+      state.userPrefs[newUser.id] = createDefaultUserPrefs(name);
+      state.activeUserId = newUser.id;
+      saveState(); renderModeAndChrome(); renderTasks(); renderSoundscapes(); closeModal('modal-auth');
+      showToast(`Welcome, ${name}!`);
+      return;
+    }
+
+    const found = state.users.find(u => u.email.toLowerCase() === email);
+    if (!found || (found.passwordHash && found.passwordHash !== hashPass(pass))) {
+      showToast('Invalid email or password'); return;
+    }
+    state.activeUserId = found.id;
+    saveState(); renderModeAndChrome(); renderTasks(); renderSoundscapes(); closeModal('modal-auth');
+    showToast(`Signed in as ${found.name}${found.role === 'admin' ? ' (Admin)' : ''}`);
+  });
+
+  function signInGoogleProfile(email, name) {
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail) return;
+    let user = state.users.find(u => u.email.toLowerCase() === cleanEmail);
+    if (!user) {
+      const displayName = name || cleanEmail.split('@')[0];
+      user = { id: 'g_' + Date.now(), name: displayName, email: cleanEmail, role: 'Member', provider: 'google', plusFeatures: {} };
+      state.users.push(user);
+      state.userPrefs[user.id] = createDefaultUserPrefs(displayName);
+    }
+    state.activeUserId = user.id;
+    saveState(); renderModeAndChrome(); renderTasks(); renderSoundscapes(); closeModal('modal-auth');
+    showToast(`Signed in with Google as ${user.name}`);
+  }
+
+  document.getElementById('btn-google-fallback').addEventListener('click', () => {
+    document.getElementById('auth-demo-google-box').classList.toggle('hidden');
+  });
+  document.getElementById('btn-google-sim-go').addEventListener('click', () => {
+    const em = document.getElementById('google-sim-email').value.trim();
+    if (!em) { showToast('Enter a Gmail / Google email'); return; }
+    signInGoogleProfile(em);
+  });
+
+  // Load real Google Identity Services if GOOGLE_CLIENT_ID is provided by backend
+  if (window.location.protocol.startsWith('http') && !window.location.hostname.includes('googleusercontent')) {
+    fetch('/api/auth/config').then(r => r.json()).then(cfg => {
+      if (cfg && cfg.googleClientId) {
+        const gs = document.createElement('script');
+        gs.src = 'https://accounts.google.com/gsi/client';
+        gs.async = true;
+        gs.onload = () => {
+          if (window.google && google.accounts && google.accounts.id) {
+            google.accounts.id.initialize({
+              client_id: cfg.googleClientId,
+              callback: resp => {
+                try {
+                  const payload = JSON.parse(atob(resp.credential.split('.')[1]));
+                  signInGoogleProfile(payload.email, payload.name);
+                } catch (e) {}
+              }
+            });
+            google.accounts.id.renderButton(document.getElementById('g_id_signin_btn'), { theme: 'filled_black', size: 'large', width: 320 });
+            document.getElementById('btn-google-fallback').classList.add('hidden');
+          }
+        };
+        document.head.appendChild(gs);
+      }
+    }).catch(() => {});
+  }
   document.getElementById('btn-user-pill').addEventListener('click', () => { openModal('modal-settings'); document.querySelector('[data-stab="account"]').click(); });
   document.getElementById('quote-widget').addEventListener('click', () => renderQuote());
 
@@ -2654,9 +2814,19 @@ async function init() {
 
   const pip = document.getElementById('pip-floating');
   let drag = false, dx = 0, dy = 0;
+  const movePip = (cx, cy) => {
+    const maxX = Math.max(8, window.innerWidth - pip.offsetWidth - 8);
+    const maxY = Math.max(8, window.innerHeight - pip.offsetHeight - 8);
+    pip.style.left = Math.min(maxX, Math.max(8, cx - dx)) + 'px';
+    pip.style.top = Math.min(maxY, Math.max(8, cy - dy)) + 'px';
+    pip.style.right = 'auto';
+  };
   pip.addEventListener('mousedown', e => { if (e.target.tagName !== 'BUTTON') { drag = true; dx = e.clientX - pip.offsetLeft; dy = e.clientY - pip.offsetTop; } });
-  window.addEventListener('mousemove', e => { if (drag) { pip.style.left = (e.clientX - dx) + 'px'; pip.style.top = (e.clientY - dy) + 'px'; pip.style.right = 'auto'; } });
+  window.addEventListener('mousemove', e => { if (drag) movePip(e.clientX, e.clientY); });
   window.addEventListener('mouseup', () => { drag = false; });
+  pip.addEventListener('touchstart', e => { if (e.target.tagName !== 'BUTTON' && e.touches[0]) { drag = true; dx = e.touches[0].clientX - pip.offsetLeft; dy = e.touches[0].clientY - pip.offsetTop; } }, { passive: true });
+  window.addEventListener('touchmove', e => { if (drag && e.touches[0]) movePip(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  window.addEventListener('touchend', () => { drag = false; });
 
   renderQuote();
   resetTimer('focus');
@@ -2665,6 +2835,47 @@ async function init() {
 }
 
 window.addEventListener('DOMContentLoaded', init);
+</script>
+
+<script>
+(function() {
+  fetch('/api/media').then(r => r.json()).then(d => {
+    if (d && d.media && typeof MediaStore !== 'undefined') {
+      Object.entries(d.media).forEach(([k, v]) => { MediaStore.cache[k] = v; });
+      if (typeof applyTheme === 'function') applyTheme();
+    }
+  }).catch(() => {});
+
+  fetch('/api/state').then(r => r.json()).then(d => {
+    if (d && d.initialized && d.state) {
+      localStorage.setItem('flocus_clone_state_v2', JSON.stringify(d.state));
+      if (typeof loadState === 'function') { loadState(); renderModeAndChrome(); }
+    } else if (typeof state !== 'undefined') {
+      fetch('/api/state', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(state) });
+    }
+  }).catch(() => {});
+
+  if (typeof MediaStore !== 'undefined') {
+    const _put = MediaStore.put.bind(MediaStore);
+    MediaStore.put = function(k, v) {
+      _put(k, v);
+      fetch('/api/media', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ key: k, data: v }) }).catch(() => {});
+    };
+    const _del = MediaStore.del.bind(MediaStore);
+    MediaStore.del = function(k) {
+      _del(k);
+      fetch('/api/media?key=' + encodeURIComponent(k), { method: 'DELETE' }).catch(() => {});
+    };
+  }
+
+  const _setItem = localStorage.setItem.bind(localStorage);
+  localStorage.setItem = function(k, v) {
+    _setItem(k, v);
+    if (k === 'flocus_clone_state_v2') {
+      fetch('/api/state', { method: 'POST', headers: {'Content-Type':'application/json'}, body: v }).catch(() => {});
+    }
+  };
+})();
 </script>
 </body>
 </html>
